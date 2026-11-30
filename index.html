@@ -291,7 +291,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div class="card"><div class="k">第三步</div><strong>做体检</strong><p>贴 ASIN 按五维核对，照着结论逐项改 Listing。</p></div>
     </div>
     <div class="step-cards">
-      <button class="step-card" type="button" data-goto="s1"><span class="top"><span class="n">1</span><span class="t">选品</span><span class="st live">已接卖家精灵</span></span><p>按类目看头部商品、销量和销售额，再用五维评分判断类目值不值得进。</p></button>
+      <button class="step-card" type="button" data-goto="s1"><span class="top"><span class="n">1</span><span class="t">选品</span><span class="st live">已接卖家精灵</span></span><p>按类目看头部商品、销量和销售额，再用五维评分和利润测算器判断值不值得进。</p></button>
       <button class="step-card" type="button" data-goto="s2"><span class="top"><span class="n">2</span><span class="t">竞品</span><span class="st live">已接卖家精灵</span></span><p>查类目树、找节点；输 ASIN 直接看单个商品的标题、价格、评分。</p></button>
       <button class="step-card" type="button" data-goto="s3"><span class="top"><span class="n">3</span><span class="t">关键词</span><span class="st live">已接卖家精灵</span></span><p>种子词查搜索量与购买率，ASIN 反查流量词，再按三列清单整理。</p></button>
       <button class="step-card" type="button" data-goto="s4"><span class="top"><span class="n">4</span><span class="t">评论与痛点</span><span class="st live">已接卖家精灵</span></span><p>按 ASIN 拉评论，可只看好评或差评，归购买理由和抱怨点。</p></button>
@@ -301,7 +301,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <button class="step-card" type="button" data-goto="s8"><span class="top"><span class="n">8</span><span class="t">上架</span><span class="st inside">站内工具</span></span><p>批量上架系统接通之后再接入，本页先给准备清单。</p></button>
       <button class="step-card" type="button" data-goto="s9"><span class="top"><span class="n">9</span><span class="t">推广</span><span class="st inside">站内工具</span></span><p>社媒和邮件系统接通后再接入，方法步骤在本页。</p></button>
       <button class="step-card" type="button" data-goto="s10"><span class="top"><span class="n">10</span><span class="t">客服与发货</span><span class="st inside">站内工具</span></span><p>先用站内四类回复模板，高风险问题一律转人工。</p></button>
-      <button class="step-card" type="button" data-goto="ai"><span class="top"><span class="n">AI</span><span class="t">智能助手</span><span class="st inside">待老板接 Key</span></span><p>问一句话查 ASIN、关键词、评论：网站后台查卖家精灵数据，组织成中文回答。网站后台还没接好时不假装能答。</p></button>
+      <button class="step-card" type="button" data-goto="ai"><span class="top"><span class="n">AI</span><span class="t">智能助手</span><span class="st inside">待老板接 Key</span></span><p>问一句话查 ASIN 和类目市场：网站后台查卖家精灵数据，组织成中文回答。网站后台还没接好时不假装能答。</p></button>
     </div>
   </section>
 
@@ -369,12 +369,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       </div>
       <div class="result" id="visitsResult"><div class="meta"></div><pre></pre></div>
     </div>
+    <div class="card">
+      <h3>报错对照</h3>
+      <p class="d">查数据时看到报错，先对下面这张表；各页只留一行提醒，详细版都在这。</p>
+      <div class="cal-wrap"><table class="tbl"><thead><tr><th>看到的情况</th><th>意思是</th><th>怎么办</th></tr></thead><tbody>
+        <tr><td>未授权</td><td>贴的密钥不对</td><td>多半是贴了密钥名称或带省略号的版本。回卖家精灵后台重新点「复制密钥」，把完整字符串再贴一次。</td></tr>
+        <tr><td>次数用完</td><td>本月次数已用完</td><td>等下月次数恢复或升档。</td></tr>
+        <tr><td>返回为空 / 数据不足</td><td>这个商品 / 词确实没有返回数据</td><td>换一个在售的商品或常见的关键词再问；不要追问“猜一个数”。</td></tr>
+        <tr><td>查询方式不存在</td><td>该功能未订阅或已变</td><td>以卖家精灵后台为准。</td></tr>
+        <tr><td>浏览器直接查被拦</td><td>浏览器不让网页直接连数据服务</td><td>换个网络重试，或直接在卖家精灵后台查同一内容；也可以等智能助手后台接好后在那里问。</td></tr>
+      </tbody></table></div>
+    </div>
   </section>
 
   <!-- AI 智能助手 -->
   <section class="page" id="page-ai">
     <h1>智能助手 <span class="st inside">问一句话查数据</span></h1>
-    <p class="lead">问一句话，查亚马逊美国站数据：ASIN 销量与价格、关键词搜索量、评论痛点。回答只根据卖家精灵返回的真实数据整理；没有数据的部分答「数据不足」，不估算、不承诺销量与排名。先开 ASIN 详情、市场调研、类目 3 类查询；关键词、反查流量词、评论需要老板另外确认卖家精灵的配套服务、网站后台开通后才开。一次提问最多查 3 遍数据。</p>
+    <p class="lead">问一句话，查亚马逊美国站数据：ASIN 销量与价格、类目市场。回答只根据卖家精灵返回的真实数据整理；没有数据的部分答「数据不足」，不估算、不承诺销量与排名。先开 ASIN 详情、市场调研、类目 3 类查询；关键词、反查流量词、评论需要老板另外确认卖家精灵的配套服务、网站后台开通后才开。一次提问最多查 3 遍数据。</p>
     <div class="ai-banner" id="aiBanner">
       <strong>网站后台尚未接通 / 待老板接密钥。</strong>
       <span id="aiBannerText">智能助手需要网站后台 + 老板接好的两把密钥才能回答。现在网站后台还没接好，发送已禁用，不会用演示数据假装回答。老板自接 5 步：1）在卖家精灵后台建网站专用子密钥并复制完整字符串；2）新建智能助手密钥并确认有余额；3）用管理口令打开网站后台的管理页；4）粘贴两把密钥并点连通检测；5）设每月上限 1,000 次，跑 3 个验收问题。详见《部署与老板自接清单》。</span>
@@ -387,7 +398,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div class="ex-q" aria-label="示例问题">
         <button type="button" data-exq="B0DCZ2QFV8 近 30 天销量怎么样？">查 B0DCZ2QFV8 近 30 天销量</button>
         <button type="button" data-exq="insulated water bottle 这个词在美国站搜索量和竞争怎么样？">查 insulated water bottle 搜索量</button>
-        <button type="button" data-exq="B0DCZ2QFV8 的差评主要在抱怨什么？">查 B0DCZ2QFV8 差评痛点</button>
+        <button type="button" data-exq="Home &amp; Kitchen 类目在美国站头部商品近 30 天销量怎么样？">查 Home &amp; Kitchen 类目头部销量</button>
       </div>
       <div class="row">
         <select id="aiMarket" aria-label="智能助手站点"><option value="US">美国站 US</option><option value="MX">墨西哥站 MX</option></select>
@@ -419,7 +430,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <p class="note">判断顺序：头部商品销量是否稳定 → 价格带是否留得下利润 → 评论量门槛新品能不能追上。三项有一项明显不行，先换类目再说。</p>
     <div class="card" id="catScoreCard">
       <h3>品类五维评分</h3>
-      <p class="d">不用猜：上面市场调研查到的数据，照着下面五项一维一维打分。每维 20 分，总分 100 分。分数是本站参考口径（不是亚马逊官方评分），只帮你排优先级，不承诺销量和排名。</p>
+      <p class="d">不用猜：上面市场调研查到的数据，照着下面五项一维一维打分。每维 20 分，总分 100 分。评的是这个类目值不值得进，不是单个 Listing 的体检（体检在第 5 页）。分数是本站参考口径（不是亚马逊官方评分），只帮你排优先级，不承诺销量和排名。</p>
       <div class="row">
         <input type="text" id="c5Cat" placeholder="品类名称（例如：insulated water bottle）" autocomplete="off" style="flex:2">
       </div>
@@ -445,7 +456,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       </div>
       <div class="cat-row">
         <div class="cat-head"><strong>5 · 利润空间</strong><span class="cat-score" id="c5Val4">待核实</span></div>
-        <p class="d">售价扣掉采购、头程、FBA、佣金后还剩多少。剩得越多，分越高；算不清的先标没数据。</p>
+        <p class="d">售价扣掉采购、头程、FBA、佣金后还剩多少。剩得越多，分越高；不会算用下面测算器，算不清的先标没数据。</p>
         <div class="cat-ctl"><label><input type="checkbox" id="c5Has4"> 有数据，可以打分</label><input type="range" id="c5Range4" min="0" max="20" step="1" value="10" disabled aria-label="利润空间打分"></div>
       </div>
       <div class="row" style="margin-top:12px">
@@ -456,11 +467,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <p class="hint" id="c5Last"></p>
       <p class="hint">打分口径：每维权重相等，各 20 分。没数据的维度先别打分——总分只在五维都有数据时才出，缺一维就只告诉你缺哪维，不凑数、不排名。</p>
     </div>
+    <div class="card" id="profitCard">
+      <h3>利润测算器</h3>
+      <p class="d">算一单能赚多少：填售价、采购价、头程、FBA 履约费，本地直接算，不用 Key、不上传。FBA 履约费以亚马逊后台（卖家中心 → 收入计算器）查到的数为准，本站不编费率表；佣金默认 15%，按类目 8%–20% 不等，可改。</p>
+      <div class="grid2">
+        <div class="field"><label class="fl" for="pfPrice">售价（美元）</label><input type="text" id="pfPrice" inputmode="decimal" placeholder="例如 29.99" autocomplete="off"></div>
+        <div class="field"><label class="fl" for="pfCostCny">采购价（人民币 / 件）</label><input type="text" id="pfCostCny" inputmode="decimal" placeholder="例如 45" autocomplete="off"></div>
+        <div class="field"><label class="fl" for="pfRate">汇率（人民币兑 1 美元）</label><input type="text" id="pfRate" inputmode="decimal" value="7.2" autocomplete="off"></div>
+        <div class="field"><label class="fl" for="pfFreight">头程运费（美元 / 件）</label><input type="text" id="pfFreight" inputmode="decimal" placeholder="例如 1.50，没有填 0" autocomplete="off"></div>
+        <div class="field"><label class="fl" for="pfFba">FBA 履约费（美元 / 件）</label><input type="text" id="pfFba" inputmode="decimal" placeholder="亚马逊后台查到的数" autocomplete="off"></div>
+        <div class="field"><label class="fl" for="pfReferral">佣金比例（%）</label><input type="text" id="pfReferral" inputmode="decimal" value="15" autocomplete="off"></div>
+        <div class="field"><label class="fl" for="pfAd">广告占比（% 售价）</label><input type="text" id="pfAd" inputmode="decimal" value="10" autocomplete="off"></div>
+        <div class="field"><label class="fl" for="pfNote">说明</label><p class="hint" style="margin:0">不投广告填 0；佣金按类目改，默认 15%。</p></div>
+      </div>
+      <div class="row">
+        <button class="btn btn-primary" id="pfCalc" type="button">算利润</button>
+        <button class="btn btn-ghost" id="pfClear" type="button">清空</button>
+      </div>
+      <div class="result" id="pfResult"><div class="meta"></div><pre></pre></div>
+      <p class="hint">算出的利润率对照上面第 5 维打分：利润率越高分越高，低于 0 就是亏钱，别进。费率以亚马逊后台为准，本站不承诺利润。</p>
+    </div>
     <div class="card">
       <h3>剩余可用次数与报错对照</h3>
       <div class="quota-line">查什么：<strong>市场调研</strong> · 计费：每次查到数据扣 1 次，查不到不扣。 <button class="btn btn-ghost btn-small" type="button" data-quota-btn data-target="s1QuotaResult">查剩余可用次数</button></div>
       <div class="result" id="s1QuotaResult"><div class="meta"></div><pre></pre></div>
-      <p class="hint">未授权：请检查密钥是否贴的是完整字符串（多半是粘了密钥名称）；次数用完：等下月次数恢复或升档；返回为空：标「数据不足」，不补数；查询方式不存在：该功能未订阅或已变，以卖家精灵后台为准。</p>
+      <p class="hint">报错对照见「连接 Key」页（最常见：未授权多半是粘了密钥名称）。</p>
     </div>
   </section>
 
@@ -502,7 +533,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <h3>剩余可用次数与报错对照</h3>
       <div class="quota-line">查什么：<strong>类目查询、ASIN 查询</strong> · 计费：每次查到数据扣 1 次，查不到不扣。 <button class="btn btn-ghost btn-small" type="button" data-quota-btn data-target="s2QuotaResult">查剩余可用次数</button></div>
       <div class="result" id="s2QuotaResult"><div class="meta"></div><pre></pre></div>
-      <p class="hint">未授权：请检查密钥是否贴的是完整字符串（多半是粘了密钥名称）；次数用完：等下月次数恢复或升档；返回为空：标「数据不足」，不补数；查询方式不存在：该功能未订阅或已变，以卖家精灵后台为准。</p>
+      <p class="hint">报错对照见「连接 Key」页（最常见：未授权多半是粘了密钥名称）。</p>
     </div>
   </section>
 
@@ -543,7 +574,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <h3>剩余可用次数与报错对照</h3>
       <div class="quota-line">查什么：<strong>关键词搜索量、ASIN 反查流量词</strong> · 计费：每次查到数据扣 1 次，翻页另扣 1 次，查不到不扣。 <button class="btn btn-ghost btn-small" type="button" data-quota-btn data-target="s3QuotaResult">查剩余可用次数</button></div>
       <div class="result" id="s3QuotaResult"><div class="meta"></div><pre></pre></div>
-      <p class="hint">未授权：请检查密钥是否贴的是完整字符串（多半是粘了密钥名称）；次数用完：等下月次数恢复或升档；返回为空：标「数据不足」，不补数；查询方式不存在：该功能未订阅或已变，以卖家精灵后台为准。</p>
+      <p class="hint">报错对照见「连接 Key」页（最常见：未授权多半是粘了密钥名称）。</p>
     </div>
   </section>
 
@@ -572,7 +603,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <h3>剩余可用次数与报错对照</h3>
       <div class="quota-line">查什么：<strong>评论分析（好评 4–5 星、差评 1–3 星）</strong> · 计费：评论每返回 20 条扣 1 次，查不到不扣。 <button class="btn btn-ghost btn-small" type="button" data-quota-btn data-target="s4QuotaResult">查剩余可用次数</button></div>
       <div class="result" id="s4QuotaResult"><div class="meta"></div><pre></pre></div>
-      <p class="hint">未授权：请检查密钥是否贴的是完整字符串（多半是粘了密钥名称）；次数用完：等下月次数恢复或升档；返回为空：标「数据不足」，不补数；查询方式不存在：该功能未订阅或已变，以卖家精灵后台为准。</p>
+      <p class="hint">报错对照见「连接 Key」页（最常见：未授权多半是粘了密钥名称）。</p>
     </div>
   </section>
 
@@ -1238,6 +1269,67 @@ document.getElementById("c5Clear").addEventListener("click", function(){
 });
 c5ShowLast();
 
+
+/* ---------- v3: FBA 利润测算（站内工具；纯本地计算，不用 Key） ---------- */
+function pfNum(id){
+  var el = document.getElementById(id);
+  var v = el ? parseFloat((el.value || "").trim()) : NaN;
+  return isNaN(v) ? null : v;
+}
+function pfMoney(n){ return "$" + n.toFixed(2); }
+function pfCompute(){
+  var price = pfNum("pfPrice"), costCny = pfNum("pfCostCny"), rate = pfNum("pfRate"),
+      freight = pfNum("pfFreight"), fba = pfNum("pfFba"),
+      referralPct = pfNum("pfReferral"), adPct = pfNum("pfAd");
+  var box = document.getElementById("pfResult");
+  var meta = box.querySelector(".meta"), pre = box.querySelector("pre");
+  function bad(msg){
+    meta.textContent = "没算出来";
+    pre.textContent = msg + "\n本次没有算、不扣次数。";
+    box.classList.add("show");
+  }
+  if (price === null || price <= 0) return bad("售价还没填对：应为大于 0 的数字（美元）。");
+  if (costCny === null || costCny < 0) return bad("采购价还没填对：应为大于等于 0 的数字（人民币 / 件）。");
+  if (rate === null || rate <= 0) return bad("汇率还没填对：应为大于 0 的数字（人民币兑 1 美元）。");
+  if (freight === null || freight < 0) return bad("头程运费还没填对：应为大于等于 0 的数字（美元 / 件），没有就填 0。");
+  if (fba === null || fba < 0) return bad("FBA 履约费还没填对：去亚马逊后台（卖家中心 → 收入计算器）查这个商品的数，填进来；没有就填 0。");
+  if (referralPct === null || referralPct < 0 || referralPct > 100) return bad("佣金比例还没填对：应为 0–100 的数字，默认 15，可按类目改。");
+  if (adPct === null || adPct < 0 || adPct > 100) return bad("广告占比还没填对：应为 0–100 的数字，默认 10，不投广告填 0。");
+  var costUsd = costCny / rate;
+  var referral = price * referralPct / 100;
+  var ads = price * adPct / 100;
+  var total = costUsd + freight + fba + referral + ads;
+  var profit = price - total;
+  var margin = profit / price * 100;
+  var roi = total > 0 ? profit / total * 100 : 0;
+  meta.textContent = "本地算出 · 费率以亚马逊后台为准";
+  pre.textContent =
+    "售价：" + pfMoney(price) + "\n" +
+    "成本明细：\n" +
+    "· 采购价：" + pfMoney(costUsd) + "（¥" + costCny.toFixed(2) + " ÷ " + rate + "）\n" +
+    "· 头程运费：" + pfMoney(freight) + "\n" +
+    "· FBA 履约费：" + pfMoney(fba) + "（你填的后台数）\n" +
+    "· 佣金：" + pfMoney(referral) + "（售价 × " + referralPct + "%）\n" +
+    "· 广告：" + pfMoney(ads) + "（售价 × " + adPct + "%）\n" +
+    "· 总成本：" + pfMoney(total) + "\n\n" +
+    "净利润：" + pfMoney(profit) + " / 件\n" +
+    "利润率：" + margin.toFixed(1) + "%\n" +
+    "投入回报率（ROI）：" + roi.toFixed(1) + "%\n" +
+    "保本价：" + pfMoney(total) + "（卖到这个价刚好不亏）\n\n" +
+    (profit < 0 ? "结论：现在是亏钱的，别按这个价进。先降采购价或换品，再算一遍。" : profit === 0 ? "结论：刚好保本，没赚头。先降成本或提价，再算一遍。" : "结论：这一单能赚 " + pfMoney(profit) + "，利润率 " + margin.toFixed(1) + "%。带回上面第 5 维打分：利润率越高分越高。") +
+    "\n口径：本站参考测算，不是亚马逊官方报价；佣金、FBA 费以亚马逊后台为准。";
+  box.classList.add("show");
+}
+document.getElementById("pfCalc").addEventListener("click", pfCompute);
+document.getElementById("pfClear").addEventListener("click", function(){
+  ["pfPrice","pfCostCny","pfFreight","pfFba"].forEach(function(id){ document.getElementById(id).value = ""; });
+  document.getElementById("pfRate").value = "7.2";
+  document.getElementById("pfReferral").value = "15";
+  document.getElementById("pfAd").value = "10";
+  var box = document.getElementById("pfResult");
+  box.querySelector(".meta").textContent = ""; box.querySelector("pre").textContent = "";
+  box.classList.remove("show");
+});
 /* ---------- v3: 智能助手（网站后台；密钥不在访客页面里） ---------- */
 var workerBase = (SITE_CONFIG.workerUrl || "").replace(/\/$/, "");
 var aiBanner = document.getElementById("aiBanner");
