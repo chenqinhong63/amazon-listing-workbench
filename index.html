@@ -353,7 +353,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <li>打开网站后台的管理页，输管理口令，粘贴两把密钥，点连通检测，两项都显示已连通。</li>
         <li>设上限（每月 1,000 次），跑 3 个验收问题（真 ASIN 能查出数、假 ASIN 答数据不足、重复问题不重复扣次数）。</li>
       </ol>
-      <p class="hint">完整步骤见《部署与老板自接清单》。网站后台还没接好之前，下面状态会显示未配置。</p>
+      <p class="hint">完整步骤见使用教程第二节。网站后台还没接好之前，下面状态会显示未配置。</p>
       <div class="row">
         <button class="btn btn-primary" id="backendStatusBtn" type="button">查网站后台状态</button>
       </div>
@@ -386,8 +386,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <h1>智能助手 <span class="st inside">问一句话查数据</span></h1>
     <p class="lead">问一句话，查亚马逊美国站数据：ASIN 销量与价格、类目市场。回答只根据卖家精灵返回的真实数据整理；没有数据的部分答「数据不足」。先开 ASIN 详情、市场调研、类目 3 类查询；关键词、反查流量词、评论需要老板另外确认卖家精灵的配套服务、网站后台开通后才开。一次提问最多查 3 遍数据。</p>
     <div class="ai-banner" id="aiBanner">
-      <strong>网站后台尚未接通 / 待老板接密钥。</strong>
-      <span id="aiBannerText">智能助手需要网站后台 + 老板接好的两把密钥才能回答。现在网站后台还没接好，发送已禁用。老板自接 5 步：1）在卖家精灵后台建网站专用子密钥并复制完整字符串；2）新建智能助手密钥并确认有余额；3）用管理口令打开网站后台的管理页；4）粘贴两把密钥并点连通检测；5）设每月上限 1,000 次，跑 3 个验收问题。详见《部署与老板自接清单》。</span>
+      <strong id="aiBannerLead">网站后台尚未接通 / 待老板接密钥。</strong>
+      <span id="aiBannerText">智能助手需要网站后台 + 老板接好的两把密钥才能回答。现在网站后台还没接好，发送已禁用。老板自接 5 步：1）在卖家精灵后台建网站专用子密钥并复制完整字符串；2）新建智能助手密钥并确认有余额；3）用管理口令打开网站后台的管理页；4）粘贴两把密钥并点连通检测；5）设每月上限 1,000 次，跑 3 个验收问题。详见使用教程第二节。</span>
     </div>
     <div class="card">
       <div class="field">
@@ -1331,6 +1331,7 @@ document.getElementById("pfClear").addEventListener("click", function(){
 /* ---------- v3: 智能助手（网站后台；密钥不在访客页面里） ---------- */
 var workerBase = (SITE_CONFIG.workerUrl || "").replace(/\/$/, "");
 var aiBanner = document.getElementById("aiBanner");
+var aiBannerLead = document.getElementById("aiBannerLead");
 var aiBannerText = document.getElementById("aiBannerText");
 var aiAskBtn = document.getElementById("aiAskBtn");
 var aiQuestion = document.getElementById("aiQuestion");
@@ -1343,6 +1344,7 @@ function aiRefreshState(){
     backendPill.classList.toggle("on", aiConfigured());
     if (backendPillText) backendPillText.textContent = aiConfigured() ? "网站后台已配置" : "网站后台尚未接通";
   }
+  if (aiBannerLead) aiBannerLead.style.display = aiConfigured() ? "none" : "";
   if (aiConfigured()) {
     aiBanner.classList.add("ok");
     aiBannerText.textContent = "网站后台已接通。提问会发往网站后台：网站后台拿老板接好的密钥查卖家精灵数据，再组织成中文回答。仍有限制：每人每天 10 问，评论每天 2 次，1 小时内重复问题不重复扣次数，每月上限 1,000 次。";
@@ -1418,7 +1420,7 @@ aiRefreshState();
 document.getElementById("backendStatusBtn").addEventListener("click", function(){
   var msgBox = document.getElementById("backendStatusMsg");
   if (!aiConfigured()) {
-    showMsg(msgBox, "warn", "网站后台尚未接通", "网站后台地址还没填：网站后台还没接好，或接好后还没把地址填进本站。按《部署与老板自接清单》接好后再查。");
+    showMsg(msgBox, "warn", "网站后台尚未接通", "网站后台地址还没填：网站后台还没接好，或接好后还没把地址填进本站。按使用教程第二节接好后再查。");
     return;
   }
   var btn = this;
