@@ -117,6 +117,14 @@ input[type=text],input[type=password],select,textarea{width:100%;min-height:48px
 textarea{width:100%;min-height:96px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
+.cat-row{border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px;margin-top:10px;background:var(--surface)}
+.cat-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.cat-head strong{font-size:15px}
+.cat-score{font-weight:700;color:var(--accent);white-space:nowrap}
+.cat-row .d{margin:6px 0 8px}
+.cat-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cat-ctl input[type=range]{flex:1;min-width:160px;accent-color:var(--accent)}
+.cat-ctl input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 .row>*{flex:1;min-width:150px}
 .row .btn{flex:0 0 auto}
 .hint{font-size:13.5px;color:var(--muted);margin:10px 0 0}
@@ -283,7 +291,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div class="card"><div class="k">第三步</div><strong>做体检</strong><p>贴 ASIN 按五维核对，照着结论逐项改 Listing。</p></div>
     </div>
     <div class="step-cards">
-      <button class="step-card" type="button" data-goto="s1"><span class="top"><span class="n">1</span><span class="t">选品</span><span class="st live">已接卖家精灵</span></span><p>按类目看头部商品、销量和销售额，判断类目值不值得进。</p></button>
+      <button class="step-card" type="button" data-goto="s1"><span class="top"><span class="n">1</span><span class="t">选品</span><span class="st live">已接卖家精灵</span></span><p>按类目看头部商品、销量和销售额，再用五维评分判断类目值不值得进。</p></button>
       <button class="step-card" type="button" data-goto="s2"><span class="top"><span class="n">2</span><span class="t">竞品</span><span class="st live">已接卖家精灵</span></span><p>查类目树、找节点；输 ASIN 直接看单个商品的标题、价格、评分。</p></button>
       <button class="step-card" type="button" data-goto="s3"><span class="top"><span class="n">3</span><span class="t">关键词</span><span class="st live">已接卖家精灵</span></span><p>种子词查搜索量与购买率，ASIN 反查流量词，再按三列清单整理。</p></button>
       <button class="step-card" type="button" data-goto="s4"><span class="top"><span class="n">4</span><span class="t">评论与痛点</span><span class="st live">已接卖家精灵</span></span><p>按 ASIN 拉评论，可只看好评或差评，归购买理由和抱怨点。</p></button>
@@ -409,6 +417,45 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div class="result" id="mrResult"><div class="meta"></div><pre></pre></div>
     </div>
     <p class="note">判断顺序：头部商品销量是否稳定 → 价格带是否留得下利润 → 评论量门槛新品能不能追上。三项有一项明显不行，先换类目再说。</p>
+    <div class="card" id="catScoreCard">
+      <h3>品类五维评分</h3>
+      <p class="d">不用猜：上面市场调研查到的数据，照着下面五项一维一维打分。每维 20 分，总分 100 分。分数是本站参考口径（不是亚马逊官方评分），只帮你排优先级，不承诺销量和排名。</p>
+      <div class="row">
+        <input type="text" id="c5Cat" placeholder="品类名称（例如：insulated water bottle）" autocomplete="off" style="flex:2">
+      </div>
+      <div class="cat-row">
+        <div class="cat-head"><strong>1 · 市场规模</strong><span class="cat-score" id="c5Val0">待核实</span></div>
+        <p class="d">看头部商品一个月一共卖多少、卖多少钱。量越大、越稳定，分越高。</p>
+        <div class="cat-ctl"><label><input type="checkbox" id="c5Has0"> 有数据，可以打分</label><input type="range" id="c5Range0" min="0" max="20" step="1" value="10" disabled aria-label="市场规模打分"></div>
+      </div>
+      <div class="cat-row">
+        <div class="cat-head"><strong>2 · 增长潜力</strong><span class="cat-score" id="c5Val1">待核实</span></div>
+        <p class="d">看最近 30 天、90 天的销量趋势。一直在涨分高，持平中等，往下掉分低。</p>
+        <div class="cat-ctl"><label><input type="checkbox" id="c5Has1"> 有数据，可以打分</label><input type="range" id="c5Range1" min="0" max="20" step="1" value="10" disabled aria-label="增长潜力打分"></div>
+      </div>
+      <div class="cat-row">
+        <div class="cat-head"><strong>3 · 竞争烈度</strong><span class="cat-score" id="c5Val2">待核实</span></div>
+        <p class="d">看头部是不是被少数几个卖家占了、新品要多少评论才能追上。越分散、门槛越低，分越高。</p>
+        <div class="cat-ctl"><label><input type="checkbox" id="c5Has2"> 有数据，可以打分</label><input type="range" id="c5Range2" min="0" max="20" step="1" value="10" disabled aria-label="竞争烈度打分"></div>
+      </div>
+      <div class="cat-row">
+        <div class="cat-head"><strong>4 · 进入壁垒</strong><span class="cat-score" id="c5Val3">待核实</span></div>
+        <p class="d">看品牌、专利、认证、资金门槛。门槛越低，分越高；要认证、要专利的，分往下打。</p>
+        <div class="cat-ctl"><label><input type="checkbox" id="c5Has3"> 有数据，可以打分</label><input type="range" id="c5Range3" min="0" max="20" step="1" value="10" disabled aria-label="进入壁垒打分"></div>
+      </div>
+      <div class="cat-row">
+        <div class="cat-head"><strong>5 · 利润空间</strong><span class="cat-score" id="c5Val4">待核实</span></div>
+        <p class="d">售价扣掉采购、头程、FBA、佣金后还剩多少。剩得越多，分越高；算不清的先标没数据。</p>
+        <div class="cat-ctl"><label><input type="checkbox" id="c5Has4"> 有数据，可以打分</label><input type="range" id="c5Range4" min="0" max="20" step="1" value="10" disabled aria-label="利润空间打分"></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn-primary" id="c5Calc" type="button">算总分</button>
+        <button class="btn btn-ghost" id="c5Clear" type="button">清空重打</button>
+      </div>
+      <div class="result" id="c5Result"><div class="meta"></div><pre></pre></div>
+      <p class="hint" id="c5Last"></p>
+      <p class="hint">打分口径：每维权重相等，各 20 分。没数据的维度先别打分——总分只在五维都有数据时才出，缺一维就只告诉你缺哪维，不凑数、不排名。</p>
+    </div>
     <div class="card">
       <h3>剩余可用次数与报错对照</h3>
       <div class="quota-line">查什么：<strong>市场调研</strong> · 计费：每次查到数据扣 1 次，查不到不扣。 <button class="btn btn-ghost btn-small" type="button" data-quota-btn data-target="s1QuotaResult">查剩余可用次数</button></div>
@@ -1124,6 +1171,72 @@ form.addEventListener("submit", function(ev){
   successBox.classList.add("show");
   successBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
 });
+
+/* ---------- v3: 品类五维评分（站内工具；只按你填的真实数据打分） ---------- */
+var C5_DIMS = ["市场规模", "增长潜力", "竞争烈度", "进入壁垒", "利润空间"];
+var C5_LS = "cat5dim_last";
+function c5El(i, kind){ return document.getElementById("c5" + kind + i); }
+function c5Refresh(i){
+  var has = c5El(i, "Has").checked;
+  var r = c5El(i, "Range");
+  r.disabled = !has;
+  c5El(i, "Val").textContent = has ? (r.value + " / 20") : "待核实";
+}
+function c5Scores(){
+  var out = [], missing = [];
+  for (var i = 0; i < 5; i++) {
+    if (c5El(i, "Has").checked) out.push(parseInt(c5El(i, "Range").value, 10));
+    else { out.push(null); missing.push(C5_DIMS[i]); }
+  }
+  return { scores: out, missing: missing };
+}
+function c5Verdict(t){
+  if (t >= 80) return "值得深入：下一步到「2 竞品」页逐个核对头部商品，再决定进不进。";
+  if (t >= 60) return "可以推进：先补分最低那一维的数据，确认没问题再往下走。";
+  if (t >= 40) return "谨慎：换个类目对比一下，或者等数据齐了再看。";
+  return "先放一放：这个类目现在不适合进，换类目再评。";
+}
+function c5ShowResult(){
+  var box = document.getElementById("c5Result");
+  var meta = box.querySelector(".meta"), pre = box.querySelector("pre");
+  var cat = (document.getElementById("c5Cat").value || "").trim();
+  var r = c5Scores();
+  if (r.missing.length) {
+    meta.textContent = "总分出不来：还有 " + r.missing.length + " 维没数据";
+    pre.textContent = "缺数据的维度（标「待核实」，不凑数）：\n" + r.missing.map(function(d){ return "· " + d; }).join("\n") + "\n\n先去上面市场调研把数据查到，或者按真实情况打勾再算。";
+    return;
+  }
+  var total = r.scores.reduce(function(a, b){ return a + b; }, 0);
+  var low = 0;
+  for (var i = 1; i < 5; i++) if (r.scores[i] < r.scores[low]) low = i;
+  meta.textContent = (cat ? cat + " · " : "") + "总分 " + total + " / 100";
+  pre.textContent = C5_DIMS.map(function(d, i){ return d + "：" + r.scores[i] + " / 20"; }).join("\n") + "\n\n结论：" + c5Verdict(total) + "\n分最低的一维：" + C5_DIMS[low] + "（" + r.scores[low] + " / 20），先补这一维的数据。\n口径：本站参考评分，不是亚马逊官方评分；不承诺销量和排名。";
+  try {
+    localStorage.setItem(C5_LS, JSON.stringify({ cat: cat, scores: r.scores, total: total, date: new Date().toISOString().slice(0, 10) }));
+    c5ShowLast();
+  } catch(e){}
+}
+function c5ShowLast(){
+  var el = document.getElementById("c5Last");
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem(C5_LS) || "null"); } catch(e){}
+  el.textContent = (saved && typeof saved.total === "number") ? ("上次评分：" + (saved.cat || "未填品类") + "，" + saved.total + " / 100（" + saved.date + "，只存在你自己的浏览器里）") : "";
+}
+for (var ci = 0; ci < 5; ci++) {
+  (function(i){
+    c5El(i, "Has").addEventListener("change", function(){ c5Refresh(i); });
+    c5El(i, "Range").addEventListener("input", function(){ c5Refresh(i); });
+    c5Refresh(i);
+  })(ci);
+}
+document.getElementById("c5Calc").addEventListener("click", c5ShowResult);
+document.getElementById("c5Clear").addEventListener("click", function(){
+  document.getElementById("c5Cat").value = "";
+  for (var i = 0; i < 5; i++) { c5El(i, "Has").checked = false; c5El(i, "Range").value = 10; c5Refresh(i); }
+  var box = document.getElementById("c5Result");
+  box.querySelector(".meta").textContent = ""; box.querySelector("pre").textContent = "";
+});
+c5ShowLast();
 
 /* ---------- v3: 智能助手（网站后台；密钥不在访客页面里） ---------- */
 var workerBase = (SITE_CONFIG.workerUrl || "").replace(/\/$/, "");
