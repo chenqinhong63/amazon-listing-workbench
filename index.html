@@ -266,7 +266,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <button type="button" data-page="s10"><span class="nav-num">10</span><span class="nav-label">客服发货</span><span class="st inside">站内工具</span></button>
     </div>
   </nav>
-  <div class="side-foot">数据以第三方工具返回为准；本站不承诺销量与排名。</div>
 </aside>
 <div class="main-col">
 <header class="topbar">
@@ -284,7 +283,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <!-- HOME -->
   <section class="page active" id="page-home">
     <h1>一个站，按环节做完 Listing</h1>
-    <p class="lead">10 个环节 + 智能助手，每个一页，点上方导航切换。选品、竞品、关键词、评论都用同一把卖家精灵密钥，按次计费。「智能助手」是新页：访客只提问，网站后台拿老板接好的密钥查卖家精灵数据，再组织成中文回答；网站后台还没接好之前它不会假装能答。</p>
+    <p class="lead">10 个环节 + 智能助手，每个一页，点上方导航切换。选品、竞品、关键词、评论都用同一把卖家精灵密钥，按次计费。「智能助手」是新页：访客只提问，网站后台拿老板接好的密钥查卖家精灵数据，再组织成中文回答；网站后台还没接好之前发送是灰的，不能提问。</p>
     <div class="how">
       <div class="card"><div class="k">第一步</div><strong>连接 Key</strong><p>粘贴你自己的卖家精灵密钥，测试通过后开始查询，还能看剩余可用次数。</p></div>
       <div class="card"><div class="k">第二步</div><strong>查数据</strong><p>选品看类目市场，竞品查类目和单个 ASIN，关键词、评论各有专页。</p></div>
@@ -347,14 +346,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     </div>
     <div class="card">
       <h3>B · 访客提问用的智能助手后台（老板在管理页操作）</h3>
-      <p class="d">智能助手是给访客用的，密钥不能放在访客能看到的地方。老板在卖家精灵后台单独建一把网站专用子密钥（主密钥不要动），再和智能助手密钥一起贴到网站后台的管理页（输管理口令进入）。两把密钥只存在网站后台的加密区，访客看不到，聊天记录里也不会出现。访客提问共用老板的次数：每人每天 10 问、评论每天 2 次、1 小时内重复问题不重复扣次数、每月上限 1,000 次，到顶自动停答。管理页地址和管理口令由接通网站后台时设定，不写在本站代码里。</p>
+      <p class="d">智能助手是给访客用的，密钥不能放在访客能看到的地方。老板在卖家精灵后台单独建一把网站专用子密钥（主密钥不要动），再和智能助手密钥一起贴到网站后台的管理页（输管理口令进入）。两把密钥只存在网站后台的加密区，访客看不到，聊天记录里也不会出现。访客提问共用老板的次数：每人每天 10 问、评论每天 2 次、1 小时内重复问题不重复扣次数、每月上限 1,000 次，到顶自动停答。</p>
       <ol class="getkey">
         <li>卖家精灵后台 → 密钥管理 → 新建网站专用子密钥，点「复制密钥」拿完整字符串（掩码、密钥名称都用不了）。</li>
         <li>新建一把智能助手密钥，确认账户里有余额。</li>
         <li>打开网站后台的管理页，输管理口令，粘贴两把密钥，点连通检测，两项都显示已连通。</li>
         <li>设上限（每月 1,000 次），跑 3 个验收问题（真 ASIN 能查出数、假 ASIN 答数据不足、重复问题不重复扣次数）。</li>
       </ol>
-      <p class="hint">完整步骤见《部署与老板自接清单》。网站后台还没接好之前，下面状态会显示未配置，这是正常的——本站不会假装已接通。</p>
+      <p class="hint">完整步骤见《部署与老板自接清单》。网站后台还没接好之前，下面状态会显示未配置。</p>
       <div class="row">
         <button class="btn btn-primary" id="backendStatusBtn" type="button">查网站后台状态</button>
       </div>
@@ -385,10 +384,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <!-- AI 智能助手 -->
   <section class="page" id="page-ai">
     <h1>智能助手 <span class="st inside">问一句话查数据</span></h1>
-    <p class="lead">问一句话，查亚马逊美国站数据：ASIN 销量与价格、类目市场。回答只根据卖家精灵返回的真实数据整理；没有数据的部分答「数据不足」，不估算、不承诺销量与排名。先开 ASIN 详情、市场调研、类目 3 类查询；关键词、反查流量词、评论需要老板另外确认卖家精灵的配套服务、网站后台开通后才开。一次提问最多查 3 遍数据。</p>
+    <p class="lead">问一句话，查亚马逊美国站数据：ASIN 销量与价格、类目市场。回答只根据卖家精灵返回的真实数据整理；没有数据的部分答「数据不足」。先开 ASIN 详情、市场调研、类目 3 类查询；关键词、反查流量词、评论需要老板另外确认卖家精灵的配套服务、网站后台开通后才开。一次提问最多查 3 遍数据。</p>
     <div class="ai-banner" id="aiBanner">
       <strong>网站后台尚未接通 / 待老板接密钥。</strong>
-      <span id="aiBannerText">智能助手需要网站后台 + 老板接好的两把密钥才能回答。现在网站后台还没接好，发送已禁用，不会用演示数据假装回答。老板自接 5 步：1）在卖家精灵后台建网站专用子密钥并复制完整字符串；2）新建智能助手密钥并确认有余额；3）用管理口令打开网站后台的管理页；4）粘贴两把密钥并点连通检测；5）设每月上限 1,000 次，跑 3 个验收问题。详见《部署与老板自接清单》。</span>
+      <span id="aiBannerText">智能助手需要网站后台 + 老板接好的两把密钥才能回答。现在网站后台还没接好，发送已禁用。老板自接 5 步：1）在卖家精灵后台建网站专用子密钥并复制完整字符串；2）新建智能助手密钥并确认有余额；3）用管理口令打开网站后台的管理页；4）粘贴两把密钥并点连通检测；5）设每月上限 1,000 次，跑 3 个验收问题。详见《部署与老板自接清单》。</span>
     </div>
     <div class="card">
       <div class="field">
@@ -408,7 +407,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <p class="hint">每人每天 10 问，评论类每天 2 次；相同问题 1 小时内不重复扣次数。每次查到数据扣老板账号次数（常规 1 次，评论每 20 条 1 次，查不到不扣）。</p>
       <div class="chat-log" id="aiLog" aria-live="polite"></div>
     </div>
-    <p class="note">数据来源：卖家精灵。回答只基于返回的真实数据；返回为空时答「数据不足」，不补数。本站不承诺销量与排名。</p>
+    <p class="note">数据来源：卖家精灵。回答只基于返回的真实数据；返回为空时答「数据不足」，不补数。</p>
   </section>
 
   <!-- S1 选品 -->
@@ -430,7 +429,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <p class="note">判断顺序：头部商品销量是否稳定 → 价格带是否留得下利润 → 评论量门槛新品能不能追上。三项有一项明显不行，先换类目再说。</p>
     <div class="card" id="catScoreCard">
       <h3>品类五维评分</h3>
-      <p class="d">不用猜：上面市场调研查到的数据，照着下面五项一维一维打分。每维 20 分，总分 100 分。评的是这个类目值不值得进，不是单个 Listing 的体检（体检在第 5 页）。分数是本站参考口径（不是亚马逊官方评分），只帮你排优先级，不承诺销量和排名。</p>
+      <p class="d">不用猜：上面市场调研查到的数据，照着下面五项一维一维打分。每维 20 分，总分 100 分。评的是这个类目值不值得进，不是单个 Listing 的体检（体检在第 5 页）。只帮你排优先级。</p>
       <div class="row">
         <input type="text" id="c5Cat" placeholder="品类名称（例如：insulated water bottle）" autocomplete="off" style="flex:2">
       </div>
@@ -465,11 +464,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       </div>
       <div class="result" id="c5Result"><div class="meta"></div><pre></pre></div>
       <p class="hint" id="c5Last"></p>
-      <p class="hint">打分口径：每维权重相等，各 20 分。没数据的维度先别打分——总分只在五维都有数据时才出，缺一维就只告诉你缺哪维，不凑数、不排名。</p>
+      <p class="hint">每维权重相等，各 20 分。没数据的维度先别打分——总分只在五维都有数据时才出，缺一维就只告诉你缺哪维。</p>
     </div>
     <div class="card" id="profitCard">
       <h3>利润测算器</h3>
-      <p class="d">算一单能赚多少：填售价、采购价、头程、FBA 履约费，本地直接算，不用 Key、不上传。FBA 履约费以亚马逊后台（卖家中心 → 收入计算器）查到的数为准，本站不编费率表；佣金默认 15%，按类目 8%–20% 不等，可改。</p>
+      <p class="d">算一单能赚多少：填售价、采购价、头程、FBA 履约费，本地直接算，不用 Key、不上传。FBA 履约费去亚马逊后台（卖家中心 → 收入计算器）查数填入；佣金默认 15%，按类目 8%–20% 不等，可改。</p>
       <div class="grid2">
         <div class="field"><label class="fl" for="pfPrice">售价（美元）</label><input type="text" id="pfPrice" inputmode="decimal" placeholder="例如 29.99" autocomplete="off"></div>
         <div class="field"><label class="fl" for="pfCostCny">采购价（人民币 / 件）</label><input type="text" id="pfCostCny" inputmode="decimal" placeholder="例如 45" autocomplete="off"></div>
@@ -485,7 +484,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <button class="btn btn-ghost" id="pfClear" type="button">清空</button>
       </div>
       <div class="result" id="pfResult"><div class="meta"></div><pre></pre></div>
-      <p class="hint">算出的利润率对照上面第 5 维打分：利润率越高分越高，低于 0 就是亏钱，别进。费率以亚马逊后台为准，本站不承诺利润。</p>
+      <p class="hint">算出的利润率对照上面第 5 维打分：利润率越高分越高，低于 0 就是亏钱，别进。</p>
     </div>
     <div class="card">
       <h3>剩余可用次数与报错对照</h3>
@@ -610,7 +609,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <!-- S5 体检 -->
   <section class="page" id="page-s5">
     <h1>5 · Listing 体检 <span class="st inside">站内工具</span></h1>
-    <p class="lead">贴 ASIN 或关键词生成体检单：五维逐项核对，每维 20 分、总分 100。评分是本站评分标准（非亚马逊官方评分）；数据拿不到的维度标“待核实”，不估算补分。</p>
+    <p class="lead">贴 ASIN 或关键词生成体检单：五维逐项核对，每维 20 分、总分 100。数据拿不到的维度标“待核实”，不估算补分。</p>
     <div class="card" style="padding:6px 20px">
       <div class="dim-row"><div class="dim-name">标题</div><div class="dim-desc">核心词覆盖、长度、可读性、是否堆词</div><div class="dim-score">20<small> 分</small></div></div>
       <div class="dim-row"><div class="dim-name">五点描述</div><div class="dim-desc">卖点是否对应买家痛点、是否有参数支撑</div><div class="dim-score">20<small> 分</small></div></div>
@@ -794,14 +793,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     </div>
     <div class="msg" id="tplMsg" role="status"></div>
     <p class="hint">Chatwoot（客服）与 Openship（发货）尚未接通；模板里的 [ ] 内容每次按真实订单填写，不要直接发带方括号的版本。</p>
-    <p class="note">口径：本站不承诺销量与排名；评分是本站评分标准（非亚马逊官方评分）；数据以卖家精灵等第三方工具返回为准。方法参考 X 用户 @aronhouyu 2026 年 11 月 26 日的开源工具整理帖（<a href="https://x.com/aronhouyu/status/2125959600910602450" target="_blank" rel="noopener">原帖 ↗</a>），本站只做组装与解读，不转卖开源项目。</p>
+    <p class="note">方法参考 X 用户 @aronhouyu 2026 年 11 月 26 日的开源工具整理帖（<a href="https://x.com/aronhouyu/status/2125959600910602450" target="_blank" rel="noopener">原帖 ↗</a>）。</p>
   </section>
 
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Listing 工具站 · 美国站 v3 — 老板自用 Key 只存在你自己的浏览器里；智能助手密钥由老板在网站后台的管理页接，数据以第三方工具返回为准。</span>
+    <span>Listing 工具站 · 美国站 v3 — 老板自用 Key 只存在你自己的浏览器里；智能助手密钥由老板在网站后台的管理页接。</span>
     <span><a href="#" data-goto="ai">智能助手</a> · <a href="#" data-goto="connect">连接 Key</a> · <a href="#" data-goto="s1">选品</a> · <a href="#" data-goto="s5">体检</a></span>
   </div>
 </footer>
@@ -907,7 +906,7 @@ function handleQueryError(boxId, err, httpStatus){
     renderResult(boxId, "未授权 · " + now, "卖家精灵返回未授权（HTTP " + httpStatus + "）。多半是粘了密钥名称而不是密钥字符串：回「连接 Key」页，去卖家精灵「数据开放平台 → 我的密钥」复制那串长字符串重粘。");
     return;
   }
-  renderResult(boxId, "没有拿到返回 · " + now, "浏览器这次没拿到返回，可能是卖家精灵还没开放浏览器直接查，或网络中断。本站没有生成任何替代数据；请稍后重试，或以卖家精灵后台数据为准。原始错误：" + (err ? err.message : "HTTP " + httpStatus));
+  renderResult(boxId, "没有拿到返回 · " + now, "浏览器这次没拿到返回，可能是卖家精灵还没开放浏览器直接查，或网络中断。请稍后重试，或以卖家精灵后台数据为准。原始错误：" + (err ? err.message : "HTTP " + httpStatus));
 }
 function runQuery(boxId, btn, path, options){
   if (!getKey()) { handleQueryError(boxId, new Error("NO_KEY")); showPage("connect"); return; }
@@ -923,16 +922,16 @@ function runQuery(boxId, btn, path, options){
     var data = null;
     try { data = JSON.parse(text); } catch(e){}
     if (status >= 400) {
-      renderResult(boxId, "卖家精灵返回错误 · " + now, "卖家精灵返回 HTTP " + status + "，这次没有拿到数据。本站没有生成任何替代数据；请核对输入后重试，或确认你的套餐包含这个功能。原始返回：\n" + (data ? pretty(data) : text.slice(0, 2000)));
+      renderResult(boxId, "卖家精灵返回错误 · " + now, "卖家精灵返回 HTTP " + status + "，这次没有拿到数据。请核对输入后重试，或确认你的套餐包含这个功能。原始返回：\n" + (data ? pretty(data) : text.slice(0, 2000)));
       return;
     }
     if (data && data.code && data.code !== "OK") {
       var codeHints = { "ERROR_URL_NOT_FOUND": "这个查询方式不存在。关键词、评论走另一条路；如选品/竞品出现这个提示，说明该查询方式已变，以卖家精灵后台为准。", "ERROR_SECRET_KEY": "密钥无效，请检查粘的是密钥字符串还是密钥名称。", "ERROR_SECRET_KEY_INVALID": "密钥无效，请回连接页重粘长字符串。", "ERROR_SECRET_KEY_OVERDUE": "密钥已过期，请在卖家精灵后台续期或换一把新密钥。", "ERROR_VISIT_MAX": "本月次数已用完，等下月次数恢复或升级套餐后再查。", "ERROR_PARAM": "输入不对，请核对站点、ASIN、类目等输入后重试。", "ERROR_SERVER_INTERNAL": "卖家精灵那边出了点问题，稍后重试。" };
-      renderResult(boxId, "卖家精灵返回错误 · " + now, (codeHints[data.code] || "卖家精灵返回了一个错误，本次没有拿到数据。本站没有生成任何替代数据；该功能可能需单独订阅，以卖家精灵后台为准。") + "\n原始返回：\n" + pretty(data));
+      renderResult(boxId, "卖家精灵返回错误 · " + now, (codeHints[data.code] || "卖家精灵返回了一个错误，本次没有拿到数据。该功能可能需单独订阅，以卖家精灵后台为准。") + "\n原始返回：\n" + pretty(data));
       return;
     }
     if (data && (data.data === null || data.data === undefined || (Array.isArray(data.data) && data.data.length === 0))) {
-      renderResult(boxId, "已返回，但没有数据 · " + now, "卖家精灵这次返回为空，按规则标「数据不足、结论不可信」，不补数。原始返回：\n" + pretty(data));
+      renderResult(boxId, "已返回，但没有数据 · " + now, "卖家精灵这次返回为空，没有拿到数据。原始返回：\n" + pretty(data));
       return;
     }
     renderResult(boxId, "数据来自卖家精灵 · " + now + " · 本次查到数据扣 1 次", data ? pretty(data) : text.slice(0, 12000));
@@ -1013,7 +1012,7 @@ function runMcpQuery(boxId, btn, toolName, args){
       return;
     }
     if (!res.json) {
-      renderResult(boxId, "没有拿到可解析返回 · " + now, "卖家精灵有响应但格式无法解析，本站没有生成任何替代数据。原始返回（截断）：\n" + (res.text || "").slice(0, 2000));
+      renderResult(boxId, "没有拿到可解析返回 · " + now, "卖家精灵有响应但格式无法解析。原始返回（截断）：\n" + (res.text || "").slice(0, 2000));
       return;
     }
     if (res.json.error) {
@@ -1022,7 +1021,7 @@ function runMcpQuery(boxId, btn, toolName, args){
     }
     var display = extractMcpDisplay(res.json);
     if (!display || display === "{}" || display === "[]" || display === "null") {
-      renderResult(boxId, "已返回，但没有数据 · " + now, "这次返回为空，按规则标「数据不足、结论不可信」，不补数。原始返回：\n" + pretty(res.json));
+      renderResult(boxId, "已返回，但没有数据 · " + now, "这次返回为空，没有拿到数据。原始返回：\n" + pretty(res.json));
       return;
     }
     renderResult(boxId, "数据来自卖家精灵 · " + now, display);
@@ -1032,7 +1031,7 @@ function runMcpQuery(boxId, btn, toolName, args){
       renderResult(boxId, "未授权 · " + now, "卖家精灵返回未授权。多半是粘了密钥名称而不是密钥字符串，请回「连接 Key」页重粘长字符串。");
       return;
     }
-    renderResult(boxId, "浏览器直接查被拦 · " + now, "浏览器这次没拿到返回，可能是卖家精灵还没开放浏览器直接查，或网络中断。本站没有生成任何替代数据，也不会假装已接通。\n\n可以换个网络重试，或直接在卖家精灵后台查同一内容。\n\n原始错误：" + (err ? err.message : "未知"));
+    renderResult(boxId, "浏览器直接查被拦 · " + now, "浏览器这次没拿到返回，可能是卖家精灵还没开放浏览器直接查，或网络中断。\n\n可以换个网络重试，或直接在卖家精灵后台查同一内容。\n\n原始错误：" + (err ? err.message : "未知"));
   }).finally(function(){ btn.disabled = false; btn.textContent = old; });
 }
 
@@ -1083,7 +1082,7 @@ document.getElementById("saveKeyBtn").addEventListener("click", function(){
     }
   }).catch(function(err){
     setStatus("", "卖家精灵已保存（连接未确认）");
-    showMsg(keyMsg, "warn", "密钥已保存，但浏览器直接查没拿到返回", "可能是卖家精灵还没开放浏览器直接查，或当前网络拦截。本站不会假装已连通：密钥只保存在这台浏览器里，你可以换网络重试测试，或以卖家精灵后台为准。");
+    showMsg(keyMsg, "warn", "密钥已保存，但浏览器直接查没拿到返回", "可能是卖家精灵还没开放浏览器直接查，或当前网络拦截。密钥只保存在这台浏览器里，你可以换网络重试测试，或以卖家精灵后台为准。");
   }).finally(function(){ btn.disabled = false; btn.textContent = "保存并测试连接"; });
 });
 
@@ -1241,7 +1240,7 @@ function c5ShowResult(){
   var low = 0;
   for (var i = 1; i < 5; i++) if (r.scores[i] < r.scores[low]) low = i;
   meta.textContent = (cat ? cat + " · " : "") + "总分 " + total + " / 100";
-  pre.textContent = C5_DIMS.map(function(d, i){ return d + "：" + r.scores[i] + " / 20"; }).join("\n") + "\n\n结论：" + c5Verdict(total) + "\n分最低的一维：" + C5_DIMS[low] + "（" + r.scores[low] + " / 20），先补这一维的数据。\n口径：本站参考评分，不是亚马逊官方评分；不承诺销量和排名。";
+  pre.textContent = C5_DIMS.map(function(d, i){ return d + "：" + r.scores[i] + " / 20"; }).join("\n") + "\n\n结论：" + c5Verdict(total) + "\n分最低的一维：" + C5_DIMS[low] + "（" + r.scores[low] + " / 20），先补这一维的数据。";
   try {
     localStorage.setItem(C5_LS, JSON.stringify({ cat: cat, scores: r.scores, total: total, date: new Date().toISOString().slice(0, 10) }));
     c5ShowLast();
@@ -1302,7 +1301,7 @@ function pfCompute(){
   var profit = price - total;
   var margin = profit / price * 100;
   var roi = total > 0 ? profit / total * 100 : 0;
-  meta.textContent = "本地算出 · 费率以亚马逊后台为准";
+  meta.textContent = "本地算出";
   pre.textContent =
     "售价：" + pfMoney(price) + "\n" +
     "成本明细：\n" +
@@ -1316,8 +1315,7 @@ function pfCompute(){
     "利润率：" + margin.toFixed(1) + "%\n" +
     "投入回报率（ROI）：" + roi.toFixed(1) + "%\n" +
     "保本价：" + pfMoney(total) + "（卖到这个价刚好不亏）\n\n" +
-    (profit < 0 ? "结论：现在是亏钱的，别按这个价进。先降采购价或换品，再算一遍。" : profit === 0 ? "结论：刚好保本，没赚头。先降成本或提价，再算一遍。" : "结论：这一单能赚 " + pfMoney(profit) + "，利润率 " + margin.toFixed(1) + "%。带回上面第 5 维打分：利润率越高分越高。") +
-    "\n口径：本站参考测算，不是亚马逊官方报价；佣金、FBA 费以亚马逊后台为准。";
+    (profit < 0 ? "结论：现在是亏钱的，别按这个价进。先降采购价或换品，再算一遍。" : profit === 0 ? "结论：刚好保本，没赚头。先降成本或提价，再算一遍。" : "结论：这一单能赚 " + pfMoney(profit) + "，利润率 " + margin.toFixed(1) + "%。带回上面第 5 维打分：利润率越高分越高。");
   box.classList.add("show");
 }
 document.getElementById("pfCalc").addEventListener("click", pfCompute);
@@ -1376,7 +1374,7 @@ aiAskBtn.addEventListener("click", function(){
   var q = aiQuestion.value.trim();
   if (!q) { aiAddMsg("a", '<div class="who">智能助手</div>先输入问题再发送。'); return; }
   if (!aiConfigured()) {
-    aiAddMsg("a", '<div class="who">智能助手</div><span class="insuf">网站后台尚未接通 / 待老板接密钥。</span>现在发不出去，也不会用演示数据假装回答。');
+    aiAddMsg("a", '<div class="who">智能助手</div><span class="insuf">网站后台尚未接通 / 待老板接密钥。</span>现在发不出去。');
     return;
   }
   aiAddMsg("q", '<div class="who">你 · ' + escHtml(aiMarket.value) + '站</div>' + escHtml(q));
@@ -1392,7 +1390,7 @@ aiAskBtn.addEventListener("click", function(){
   }).then(function(wrapped){
     var data = wrapped.data || {};
     if (wrapped.status >= 400 || data.error) {
-      box.innerHTML = '<div class="who">智能助手</div><span class="insuf">这次没答出来。</span>' + escHtml(data.error || ("网站后台返回 HTTP " + wrapped.status)) + '<div class="meta">没有生成替代答案；请稍后重试，或看网站后台管理页的剩余可用次数。</div>';
+      box.innerHTML = '<div class="who">智能助手</div><span class="insuf">这次没答出来。</span>' + escHtml(data.error || ("网站后台返回 HTTP " + wrapped.status)) + '<div class="meta">请稍后重试，或看网站后台管理页的剩余可用次数。</div>';
       return;
     }
     var toolNames = { "asin_detail": "ASIN 详情", "market_research": "市场调研", "category": "类目", "keyword_research": "关键词搜索量", "traffic_keyword": "ASIN 反查流量词", "review": "评论分析" };
@@ -1408,7 +1406,7 @@ aiAskBtn.addEventListener("click", function(){
       : '<div class="who">智能助手</div>';
     box.innerHTML = head + escHtml(data.answer || "").replace(/\n/g, "<br>") + '<div class="meta">' + meta + '</div>';
   }).catch(function(err){
-    box.innerHTML = '<div class="who">智能助手</div><span class="insuf">网站后台没响应。</span>' + escHtml(err ? err.message : "网络错误") + '<div class="meta">可能网站后台还没接好、地址填错或网络中断。本站没有生成替代答案。</div>';
+    box.innerHTML = '<div class="who">智能助手</div><span class="insuf">网站后台没响应。</span>' + escHtml(err ? err.message : "网络错误") + '<div class="meta">可能网站后台还没接好、地址填错或网络中断。</div>';
   }).finally(function(){
     aiAskBtn.disabled = false;
     aiAskBtn.textContent = "发送提问";
