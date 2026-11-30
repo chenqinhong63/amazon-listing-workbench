@@ -1,0 +1,32 @@
+# Amazon Listing Workbench v3 — Cloudflare Workers config
+# NO SECRETS IN THIS FILE. Secrets are set with `wrangler secret put` (see README.md).
+#   wrangler secret put SELLERSPRITE_KEY
+#   wrangler secret put DEEPSEEK_API_KEY
+#   wrangler secret put ADMIN_PASSWORD
+#   wrangler secret put ENCRYPTION_KEY   (base64 of 32 random bytes)
+# Vercel is NOT used (account appeal pending). DeepSeek = official API only (no Bailian).
+
+name = "amazon-listing-workbench"
+main = "worker.js"
+compatibility_date = "2026-11-30"
+workers_dev = true
+
+# KV: encrypted keys (AES-GCM), 1h answer cache, daily/monthly counters.
+# Create first, then replace the id below with the real one:
+#   wrangler kv namespace create "LISTING_KV"
+kv_namespaces = [
+  { binding = "KV", id = "REPLACE_WITH_REAL_KV_NAMESPACE_ID" }
+]
+
+[vars]
+# Monthly SellerSprite cap, Basic trial = 1,000 calls/mo. Circuit breaker stops
+# answering at this number; /api/status warns at 90%.
+MONTHLY_CAP = "1000"
+# MCP is PHASE 2 (optional). Keep "false" in phase 1: only the 3 REST tools
+# (ASIN detail, market research, category) are offered to DeepSeek.
+# Set to "true" only after the boss confirms an MCP package was purchased.
+MCP_ENABLED = "false"
+# Frontend origin allowed to call /api/* (CORS). Leave empty ("") to allow any
+# origin during trial; set to the real site origin before public launch, e.g.
+# "https://chenqinhong63.github.io".
+ALLOWED_ORIGIN = ""
