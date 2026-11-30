@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Listing 工具站 · 美国站 — 连接自己的 Key，按环节使用</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f8f9; --surface:#ffffff; --surface2:#eef1f3; --ink:#171b1f; --muted:#5f6a72; --line:#e3e7ea;
+  --accent:#1d4e89; --accent2:#173d6b; --accent-soft:#eaf1f8;
+  --green:#177245; --green-soft:#e7f4ec; --amber:#8a5a00; --amber-soft:#fdf3e0;
+  --red:#b42318; --red-soft:#fef2f2;
+  --font:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1214; --surface:#171b1e; --surface2:#22282c; --ink:#edf1f3; --muted:#a2adb5; --line:#2a3136;
+  --accent:#7fb0e8; --accent2:#a9cbf2; --accent-soft:#1b2a3d; --green-soft:#142a1e; --amber-soft:#2d2410; --red-soft:#2e1715; }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit}
+button{min-height:44px}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+/* header */
+header.site{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--line)}
+.header-in{max-width:920px;margin:0 auto;padding:0 20px;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.logo{font-weight:900;font-size:16px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo-mark{width:28px;height:28px;border-radius:7px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+@media(prefers-color-scheme:dark){.logo-mark{color:#10151c}}
+.head-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.status-pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:var(--surface);white-space:nowrap}
+.status-pill .dot{width:8px;height:8px;border-radius:50%;background:#b6bec5;flex:none}
+.status-pill.on{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,var(--line))}
+.status-pill.on .dot{background:var(--green)}
+.status-pill.bad{color:var(--red)}
+.status-pill.bad .dot{background:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:8px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:15px;background:var(--surface);color:var(--ink)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent2)}
+@media(prefers-color-scheme:dark){.btn-primary{color:#10151c}.btn-primary:hover{color:#10151c}}
+.btn-ghost{border-color:var(--line)}
+.btn-danger{color:var(--red);border-color:var(--line)}
+.btn-small{min-height:40px;padding:8px 14px;font-size:14px}
+.btn[disabled]{opacity:.55;cursor:wait}
+/* step nav */
+nav.steps{background:var(--surface);border-bottom:1px solid var(--line)}
+.steps-in{max-width:920px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:6px}
+.steps-in button{border:1px solid transparent;background:transparent;color:var(--muted);font-weight:600;font-size:14px;padding:8px 12px;border-radius:99px;cursor:pointer;min-height:40px}
+.steps-in button:hover{color:var(--ink);background:var(--surface2)}
+.steps-in button.active{color:var(--ink);background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 25%,var(--line))}
+/* pages */
+.page{display:none;padding:30px 0 10px}
+.page.active{display:block}
+.page h1{font-size:clamp(24px,4vw,32px);line-height:1.25;margin:0 0 8px;font-weight:900;letter-spacing:-.01em}
+.page .lead{color:var(--muted);margin:0 0 22px;max-width:660px;font-size:15.5px}
+.page h2{font-size:19px;margin:0 0 6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:14px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p.d{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+/* overview cards */
+.step-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.step-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-align:left;cursor:pointer;width:100%;color:var(--ink)}
+.step-card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.step-card .top{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.step-card .n{width:26px;height:26px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-weight:900;font-size:13px;flex:none}
+.step-card .t{font-weight:800;font-size:15.5px}
+.step-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.st{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:99px;white-space:nowrap;margin-left:auto}
+.st.live{background:var(--green-soft);color:var(--green)}
+.st.inside{background:var(--accent-soft);color:var(--accent)}
+.st.todo{background:var(--surface2);color:var(--muted)}
+@media(prefers-color-scheme:dark){.st.live{color:#7ed3a2}}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.how .card{margin:0;padding:16px 18px}
+.how .k{font-size:12.5px;font-weight:800;color:var(--accent);margin-bottom:4px}
+.how p{margin:0;font-size:14px;color:var(--muted)}
+.how strong{color:var(--ink);display:block;font-size:15px;margin-bottom:2px}
+/* forms */
+label.fl{display:block;font-weight:700;margin-bottom:7px;font-size:14.5px}
+label.fl .req{color:var(--red)}
+input[type=text],input[type=password],select,textarea{width:100%;min-height:48px;padding:11px 13px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{width:100%;min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1;min-width:150px}
+.row .btn{flex:0 0 auto}
+.hint{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.hint strong{color:var(--ink)}
+.msg{display:none;border-radius:8px;padding:13px 15px;margin-top:14px;font-size:14.5px}
+.msg.show{display:block}
+.msg.ok{background:var(--green-soft);border:1px solid color-mix(in srgb,var(--green) 35%,transparent)}
+.msg.warn{background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent)}
+.msg.err{background:var(--red-soft);border:1px solid color-mix(in srgb,var(--red) 30%,transparent)}
+.msg strong{display:block;margin-bottom:2px}
+.msg p{margin:0;color:var(--muted)}
+ol.getkey{margin:0;padding-left:20px;color:var(--muted);font-size:14.5px}
+ol.getkey li{margin:6px 0}
+ol.getkey strong{color:var(--ink)}
+.needkey{background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 30%,transparent);border-radius:8px;padding:12px 15px;font-size:14.5px;margin-bottom:14px}
+.needkey a{font-weight:700}
+.result{display:none;margin-top:14px}
+.result.show{display:block}
+.result .meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+.result pre{background:var(--surface2);border-radius:8px;padding:14px;font-size:12.5px;line-height:1.55;overflow:auto;max-height:340px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.note{font-size:13.5px;color:var(--muted);background:var(--surface2);border-radius:8px;padding:12px 14px;margin-top:14px}
+.plain-list{list-style:none;margin:0;padding:0}
+.plain-list li{padding:9px 0 9px 26px;position:relative;color:var(--muted);border-bottom:1px dashed var(--line);font-size:14.5px}
+.plain-list li:last-child{border-bottom:none}
+.plain-list li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:900}
+.plain-list li strong{color:var(--ink)}
+/* check dims */
+.dim-row{display:grid;grid-template-columns:104px 1fr 54px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.dim-row:last-child{border-bottom:none}
+.dim-name{font-weight:700;font-size:15px}
+.dim-desc{font-size:13.5px;color:var(--muted)}
+.dim-score{font-weight:900;font-size:17px;text-align:right}
+.dim-score small{color:var(--muted);font-weight:500;font-size:13px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex:1;min-width:130px;position:relative}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg .seg-ui{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid var(--line);border-radius:8px;font-weight:700;cursor:pointer;padding:10px;background:var(--bg)}
+.seg input:checked + .seg-ui{border-color:var(--accent);background:var(--accent-soft)}
+.seg input:focus-visible + .seg-ui{outline:2px solid var(--accent)}
+.field{margin-bottom:16px}
+.err{display:none;color:var(--red);font-size:14px;margin-top:6px;font-weight:600}
+.err.show{display:block}
+.success{display:none;background:var(--green-soft);border:1px solid color-mix(in srgb,var(--green) 35%,transparent);border-radius:8px;padding:16px;margin-top:16px}
+.success.show{display:block}
+.success strong{display:block;margin-bottom:4px}
+.success p{margin:0;color:var(--muted);font-size:15px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+.tbl th{font-weight:800;color:var(--ink);background:var(--surface2)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:13.5px;margin-top:34px;background:var(--surface)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:760px){
+  .grid2,.grid3,.how,.step-cards{grid-template-columns:1fr}
+  .status-pill{display:none}
+  .dim-row{grid-template-columns:84px 1fr 48px}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="header-in">
+    <a class="logo" href="#" data-goto="home"><span class="logo-mark">L</span>Listing 工具站 · 美国站</a>
+    <div class="head-right">
+      <span class="status-pill" id="statusPill"><span class="dot"></span><span id="statusText">卖家精灵未连接</span></span>
+      <button class="btn btn-primary btn-small" type="button" data-goto="connect">连接 Key</button>
+    </div>
+  </div>
+</header>
+<nav class="steps" aria-label="环节导航">
+  <div class="steps-in" id="stepNav">
+    <button type="button" data-page="home" class="active">总览</button>
+    <button type="button" data-page="connect">连接 Key</button>
+    <button type="button" data-page="s1">1 选品</button>
+    <button type="button" data-page="s2">2 竞品</button>
+    <button type="button" data-page="s3">3 关键词</button>
+    <button type="button" data-page="s4">4 评论</button>
+    <button type="button" data-page="s5">5 体检</button>
+    <button type="button" data-page="s6">6 找货</button>
+    <button type="button" data-page="s7">7 出图</button>
+    <button type="button" data-page="s8">8 上架</button>
+    <button type="button" data-page="s9">9 推广</button>
+    <button type="button" data-page="s10">10 客服发货</button>
+    <button type="button" data-page="pricing">报价</button>
+    <button type="button" data-page="sample">样例报告</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- HOME -->
+  <section class="page active" id="page-home">
+    <h1>一个站，按环节做完 Listing</h1>
+    <p class="lead">10 个环节，每个一页，点上方导航切换。先连接你自己的卖家精灵 Key：选品、竞品走 REST 接口，关键词、评论走 MCP 接口（同一把 Key、按次扣费）；其余环节按页面里的步骤做。报价和样例报告在导航末尾两页。</p>
+    <div class="how">
+      <div class="card"><div class="k">第一步</div><strong>连接 Key</strong><p>粘贴你自己的卖家精灵密钥，测试通过后开始查询，还能看剩余额度。</p></div>
+      <div class="card"><div class="k">第二步</div><strong>查数据</strong><p>选品看类目市场，竞品查类目和单个 ASIN，关键词、评论走 MCP 各有专页。</p></div>
+      <div class="card"><div class="k">第三步</div><strong>做体检</strong><p>贴 ASIN 按五维核对，照着结论逐项改 Listing；先看样例报告知道成品长什么样。</p></div>
+    </div>
+    <div class="step-cards">
+      <button class="step-card" type="button" data-goto="s1"><span class="top"><span class="n">1</span><span class="t">选品</span><span class="st live">已接卖家精灵</span></span><p>按类目看头部商品、销量和销售额，判断类目值不值得进。</p></button>
+      <button class="step-card" type="button" data-goto="s2"><span class="top"><span class="n">2</span><span class="t">竞品</span><span class="st live">已接卖家精灵</span></span><p>查类目树、找节点；输 ASIN 直接看单个商品的标题、价格、评分。</p></button>
+      <button class="step-card" type="button" data-goto="s3"><span class="top"><span class="n">3</span><span class="t">关键词</span><span class="st live">已接 MCP</span></span><p>走 MCP：种子词查搜索量与购买率，ASIN 反查流量词，再按三列清单整理。</p></button>
+      <button class="step-card" type="button" data-goto="s4"><span class="top"><span class="n">4</span><span class="t">评论与痛点</span><span class="st live">已接 MCP</span></span><p>走 MCP：按 ASIN 拉评论，可只看好评或差评，归购买理由和抱怨点。</p></button>
+      <button class="step-card" type="button" data-goto="s5"><span class="top"><span class="n">5</span><span class="t">Listing 体检</span><span class="st inside">站内工具</span></span><p>贴 ASIN 五维逐项核对，每维 20 分，先改分最低的。</p></button>
+      <button class="step-card" type="button" data-goto="s6"><span class="top"><span class="n">6</span><span class="t">找货</span><span class="st inside">站内说明</span></span><p>按关键词去 1688 找同款，价格以 1688 实时页面为准。</p></button>
+      <button class="step-card" type="button" data-goto="s7"><span class="top"><span class="n">7</span><span class="t">出图方案</span><span class="st inside">站内工具</span></span><p>1 张主图 + 6 张副图逐张定内容，参数只写实测数。</p></button>
+      <button class="step-card" type="button" data-goto="s8"><span class="top"><span class="n">8</span><span class="t">上架</span><span class="st todo">需单独部署</span></span><p>批量上架系统部署好之后接入，本页先给准备清单。</p></button>
+      <button class="step-card" type="button" data-goto="s9"><span class="top"><span class="n">9</span><span class="t">推广</span><span class="st todo">需单独部署</span></span><p>社媒和邮件系统部署后接入，方法步骤在本页。</p></button>
+      <button class="step-card" type="button" data-goto="s10"><span class="top"><span class="n">10</span><span class="t">客服与发货</span><span class="st todo">需单独部署</span></span><p>先用站内四类回复模板，高风险问题一律转人工。</p></button>
+    </div>
+    <div class="grid2" style="margin-top:12px">
+      <button class="step-card" type="button" data-goto="pricing"><span class="top"><span class="t">对外报价</span><span class="st inside">默认模板价</span></span><p>四档价格：免费体检 / 完整报告 / Listing 全包 / 部署包，价格集中在一处配置里改。</p></button>
+      <button class="step-card" type="button" data-goto="sample"><span class="top"><span class="t">样例报告</span><span class="st inside">演示数据</span></span><p>六节完整报告长什么样，先看样例（ASIN B0DEMO0001，演示数据）再决定买哪档。</p></button>
+    </div>
+  </section>
+
+  <!-- CONNECT -->
+  <section class="page" id="page-connect">
+    <h1>连接卖家精灵 Key</h1>
+    <p class="lead">用你自己的 Key。Key 只存在这台设备的浏览器里，不上传、不经过任何服务器；查询时浏览器直接带着它请求卖家精灵接口。换设备或清浏览器数据后需要重新填。</p>
+    <div class="grid2" style="align-items:start">
+      <div class="card">
+        <div class="field" style="margin-bottom:12px">
+          <label class="fl" for="keyInput">卖家精灵密钥（secret-key）</label>
+          <div class="row">
+            <input type="password" id="keyInput" placeholder="粘贴那串长的密钥字符串" autocomplete="off" spellcheck="false" style="flex:2">
+            <select id="keyMarket" aria-label="默认站点" style="flex:1">
+              <option value="US" selected>美国站 US</option>
+              <option value="MX">墨西哥站 MX</option>
+              <option value="UK">英国站 UK</option>
+              <option value="DE">德国站 DE</option>
+              <option value="JP">日本站 JP</option>
+            </select>
+          </div>
+          <p class="hint">填<strong>密钥字符串本身</strong>，不要填密钥名称（名称只是标签，填了会报“未授权”）。</p>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary" id="saveKeyBtn" type="button">保存并测试连接</button>
+          <button class="btn btn-ghost" id="toggleKeyBtn" type="button">显示 / 隐藏</button>
+          <button class="btn btn-danger" id="clearKeyBtn" type="button">断开并清除</button>
+        </div>
+        <div class="msg" id="keyMsg" role="status"></div>
+        <p class="hint">计费按卖家精灵官方规则：每次成功调用扣 1 次，评论按每 20 条扣 1 次，失败不扣。次数扣的是你自己账号的。</p>
+      </div>
+      <div class="card">
+        <h3>Key 在哪拿</h3>
+        <ol class="getkey">
+          <li>登录卖家精灵，进入<strong>「数据开放平台」→「我的密钥」</strong>。</li>
+          <li>复制那串<strong>长的密钥字符串</strong>（不是密钥名称）。</li>
+          <li>粘贴到左边，点「保存并测试连接」。测试会查一次类目，成功扣 1 次。</li>
+        </ol>
+        <p class="hint" style="margin-top:12px">同一把 Key 两条路：类目、市场调研、ASIN 详情走 REST 接口；关键词、评论走 MCP 接口（mcp.sellersprite.com，按调用次数扣费，不用另买 REST 端点订阅）。其他工具（Sorftime、SIF、西柚洞察）以后有 Key 再接。</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>剩余额度</h3>
+      <p class="d">查这把 Key 本月还剩多少次（GET /v1/visits）。没连接时先连接再查；接口返回什么显示什么。</p>
+      <div class="row">
+        <button class="btn btn-primary" id="visitsBtn" type="button">查看剩余额度</button>
+      </div>
+      <div class="result" id="visitsResult"><div class="meta"></div><pre></pre></div>
+    </div>
+  </section>
+
+  <!-- S1 选品 -->
+  <section class="page" id="page-s1">
+    <h1>1 · 选品 <span class="st live">已接卖家精灵</span></h1>
+    <p class="lead">按类目节点看这个类目的头部商品、销量与销售额，先判断值不值得进。节点路径先到「2 竞品」页用类目查询拿到。</p>
+    <div class="needkey" data-needkey>还没连接卖家精灵 Key，查询前先连接。<a href="#" data-goto="connect">去连接 →</a></div>
+    <div class="card">
+      <h3>市场调研</h3>
+      <p class="d">返回什么显示什么；接口没数据就显示没数据。每次查询扣你账号 1 次。</p>
+      <div class="row">
+        <select id="mrMarket" aria-label="市场调研站点"><option value="US">美国站 US</option><option value="MX">墨西哥站 MX</option><option value="UK">英国站 UK</option><option value="DE">德国站 DE</option><option value="JP">日本站 JP</option></select>
+        <input type="text" id="mrNode" placeholder="类目节点路径 nodeIdPath（选填）" autocomplete="off" style="flex:2">
+        <select id="mrTop" aria-label="返回条数"><option value="10">前 10 个</option><option value="20">前 20 个</option><option value="50">前 50 个</option></select>
+        <button class="btn btn-primary" id="mrBtn" type="button">开始调研</button>
+      </div>
+      <div class="result" id="mrResult"><div class="meta"></div><pre></pre></div>
+    </div>
+    <p class="note">判断顺序：头部商品销量是否稳定 → 价格带是否留得下利润 → 评论量门槛新品能不能追上。三项有一项明显不行，先换类目再说。</p>
+  </section>
+
+  <!-- S2 竞品 -->
+  <section class="page" id="page-s2">
+    <h1>2 · 竞品 <span class="st live">已接卖家精灵</span></h1>
+    <p class="lead">先查类目树找到节点；已经有竞品 ASIN 的，直接用下面的 ASIN 查询看单个商品的标题、价格、评分、评论量和排名。</p>
+    <div class="needkey" data-needkey>还没连接卖家精灵 Key，查询前先连接。<a href="#" data-goto="connect">去连接 →</a></div>
+    <div class="card">
+      <h3>类目查询</h3>
+      <p class="d">查某个站点的类目树，可按关键词过滤。也用它验证 Key 通不通。</p>
+      <div class="row">
+        <select id="nodeMarket" aria-label="类目查询站点"><option value="US">美国站 US</option><option value="MX">墨西哥站 MX</option><option value="UK">英国站 UK</option><option value="DE">德国站 DE</option><option value="JP">日本站 JP</option></select>
+        <input type="text" id="nodeKeyword" placeholder="类目关键词（选填，如 kitchen）" autocomplete="off" style="flex:2">
+        <button class="btn btn-primary" id="nodeBtn" type="button">查询类目</button>
+      </div>
+      <div class="result" id="nodeResult"><div class="meta"></div><pre></pre></div>
+    </div>
+    <div class="card">
+      <h3>ASIN 查询（REST）</h3>
+      <p class="d">输一个 ASIN，看这个商品的标题、价格、评分、评论量、排名和卖家信息。走 REST 接口 GET /v1/asin/站点/ASIN，每次查询扣你账号 1 次。</p>
+      <div class="row">
+        <select id="asinMarket" aria-label="ASIN 查询站点"><option value="US">美国站 US</option><option value="MX">墨西哥站 MX</option><option value="UK">英国站 UK</option><option value="DE">德国站 DE</option><option value="JP">日本站 JP</option></select>
+        <input type="text" id="asinInput" placeholder="ASIN（10 位字母数字，如 B0CXXXXXXX）" autocomplete="off" maxlength="20" style="flex:2">
+        <button class="btn btn-primary" id="asinBtn" type="button">查询 ASIN</button>
+      </div>
+      <div class="result" id="asinResult"><div class="meta"></div><pre></pre></div>
+    </div>
+    <div class="card">
+      <h3>对照时只看四项</h3>
+      <ul class="plain-list">
+        <li><strong>标题结构：</strong>核心词在什么位置，后面跟场景词、规格还是人群词</li>
+        <li><strong>价格：</strong>和你的目标售价差多少，差太多说明不是同一批买家</li>
+        <li><strong>评分与评论量：</strong>评论量是门槛，评分低的竞品先看差评在骂什么</li>
+        <li><strong>上架时间：</strong>新品能冲进头部，说明这个类目还进得去</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- S3 关键词 -->
+  <section class="page" id="page-s3">
+    <h1>3 · 关键词 <span class="st live">已接 MCP</span></h1>
+    <p class="lead">这一页走卖家精灵 MCP（同一把 Key、按次扣费），不用另买 REST 关键词端点。两个查法：种子词挖掘看搜索量与购买率；ASIN 反查看竞品靠哪些词来流量。查完再按下面三列整理。</p>
+    <div class="needkey" data-needkey>还没连接卖家精灵 Key，查询前先连接。<a href="#" data-goto="connect">去连接 →</a></div>
+    <div class="card">
+      <h3>关键词挖掘 · keyword_research</h3>
+      <p class="d">输一个种子词，查月搜索量、购买量、购买率。返回什么显示什么；没数据就标数据不足。每次调用扣你账号次数。</p>
+      <div class="row">
+        <select id="kwMarket" aria-label="关键词挖掘站点"><option value="US">美国站 US</option><option value="MX">墨西哥站 MX</option><option value="UK">英国站 UK</option><option value="DE">德国站 DE</option><option value="JP">日本站 JP</option></select>
+        <input type="text" id="kwInput" placeholder="种子词，如 insulated water bottle" autocomplete="off" maxlength="80" style="flex:2">
+        <input type="text" id="kwMonth" placeholder="月份 YYYYMM（选填）" autocomplete="off" maxlength="6" style="flex:1">
+        <button class="btn btn-primary" id="kwBtn" type="button">挖掘关键词</button>
+      </div>
+      <div class="result" id="kwResult"><div class="meta"></div><pre></pre></div>
+    </div>
+    <div class="card">
+      <h3>流量词反查 · traffic_keyword</h3>
+      <p class="d">输一个竞品 ASIN，反查它近 30 天的流量词，看竞品在用、本品没用的缺口词。</p>
+      <div class="row">
+        <select id="tkMarket" aria-label="流量词反查站点"><option value="US">美国站 US</option><option value="MX">墨西哥站 MX</option><option value="UK">英国站 UK</option><option value="DE">德国站 DE</option><option value="JP">日本站 JP</option></select>
+        <input type="text" id="tkAsin" placeholder="竞品 ASIN（10 位字母数字）" autocomplete="off" maxlength="20" style="flex:2">
+        <select id="tkSize" aria-label="反查返回条数"><option value="20">前 20 个</option><option value="50">前 50 个</option><option value="100">前 100 个</option></select>
+        <button class="btn btn-primary" id="tkBtn" type="button">反查流量词</button>
+      </div>
+      <div class="result" id="tkResult"><div class="meta"></div><pre></pre></div>
+    </div>
+    <div class="grid3">
+      <div class="card"><h3>核心词</h3><p class="d" style="margin:0">类目大词，决定标题前半段。从查询结果和头部竞品标题里提。</p></div>
+      <div class="card"><h3>长尾词</h3><p class="d" style="margin:0">带规格、场景、人群的词，决定五点和后台词。转化通常比大词稳。</p></div>
+      <div class="card"><h3>缺口词</h3><p class="d" style="margin:0">3 个以上竞品在用、你的 Listing 没用的词，优先补进标题和五点。</p></div>
+    </div>
+    <p class="note">判断顺序：先看搜索量有没有量，再看购买率判转化，最后看竞争——搜索量大但购买率低的词，先放五点和后台词，不抢标题位置。</p>
+  </section>
+
+  <!-- S4 评论 -->
+  <section class="page" id="page-s4">
+    <h1>4 · 评论与痛点 <span class="st live">已接 MCP</span></h1>
+    <p class="lead">这一页走卖家精灵 MCP 工具 review（同一把 Key），不用另买 REST 评论端点。输 ASIN 拉评论，可只看好评或只看差评。拉回来后归成两组：好评前 5 个购买理由、差评前 5 个抱怨点，文案和图片都照着差评改。</p>
+    <div class="needkey" data-needkey>还没连接卖家精灵 Key，查询前先连接。<a href="#" data-goto="connect">去连接 →</a></div>
+    <div class="card">
+      <h3>评论查询 · review</h3>
+      <p class="d">返回什么显示什么；没数据就标数据不足。评论按每 20 条扣 1 次。</p>
+      <div class="row">
+        <select id="rvMarket" aria-label="评论查询站点"><option value="US">美国站 US</option><option value="MX">墨西哥站 MX</option><option value="UK">英国站 UK</option><option value="DE">德国站 DE</option><option value="JP">日本站 JP</option></select>
+        <input type="text" id="rvAsin" placeholder="ASIN（10 位字母数字）" autocomplete="off" maxlength="20" style="flex:2">
+        <select id="rvStar" aria-label="星级筛选"><option value="all">全部星级</option><option value="good">只看好评 4–5 星</option><option value="bad">只看差评 1–3 星</option></select>
+        <select id="rvSize" aria-label="返回条数"><option value="20">20 条</option><option value="50">50 条</option><option value="100">100 条</option></select>
+        <button class="btn btn-primary" id="rvBtn" type="button">查询评论</button>
+      </div>
+      <div class="result" id="rvResult"><div class="meta"></div><pre></pre></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>好评看购买理由</h3><p class="d" style="margin:0">买家反复夸的点，就是标题和主图要放大的点；只出现一次的好评不算数。</p></div>
+      <div class="card"><h3>差评看抱怨点</h3><p class="d" style="margin:0">集中出现的抱怨，必须在五点或副图里正面回应；回应不了的，考虑换品或改规格。</p></div>
+    </div>
+  </section>
+
+  <!-- S5 体检 -->
+  <section class="page" id="page-s5">
+    <h1>5 · Listing 体检 <span class="st inside">站内工具</span></h1>
+    <p class="lead">贴 ASIN 或关键词生成体检单：五维逐项核对，每维 20 分、总分 100。评分是内部诊断口径，非亚马逊官方评分；数据拿不到的维度标“待核实”，不估算补分。</p>
+    <div class="card" style="padding:6px 20px">
+      <div class="dim-row"><div class="dim-name">标题</div><div class="dim-desc">核心词覆盖、长度、可读性、是否堆词</div><div class="dim-score">20<small> 分</small></div></div>
+      <div class="dim-row"><div class="dim-name">五点描述</div><div class="dim-desc">卖点是否对应买家痛点、是否有参数支撑</div><div class="dim-score">20<small> 分</small></div></div>
+      <div class="dim-row"><div class="dim-name">关键词</div><div class="dim-desc">后台词与竞品高频词的差距，用第 3 页清单对照</div><div class="dim-score">20<small> 分</small></div></div>
+      <div class="dim-row"><div class="dim-name">评论与痛点</div><div class="dim-desc">差评集中点是否在文案里回应了</div><div class="dim-score">20<small> 分</small></div></div>
+      <div class="dim-row"><div class="dim-name">视觉</div><div class="dim-desc">主图与副图是否讲清尺寸、场景、细节</div><div class="dim-score">20<small> 分</small></div></div>
+    </div>
+    <form class="card" id="checkForm" novalidate style="max-width:720px">
+      <div class="field">
+        <label class="fl">站点 <span class="req">*</span></label>
+        <div class="seg" role="radiogroup" aria-label="站点">
+          <label><input type="radio" name="market" value="US" checked><span class="seg-ui">美国站</span></label>
+          <label><input type="radio" name="market" value="MX"><span class="seg-ui">墨西哥站</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="fl">查询类型 <span class="req">*</span></label>
+        <div class="seg" role="radiogroup" aria-label="查询类型">
+          <label><input type="radio" name="qtype" value="asin" checked><span class="seg-ui">输入 ASIN</span></label>
+          <label><input type="radio" name="qtype" value="keyword"><span class="seg-ui">输入关键词</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="fl" for="qInput" id="qLabel">ASIN（10 位字母数字）<span class="req">*</span></label>
+        <input type="text" id="qInput" placeholder="例如 B0CXXXXXXX" autocomplete="off" maxlength="80">
+        <div class="err" id="qErr"></div>
+      </div>
+      <div class="field">
+        <label class="fl" for="catInput">类目（选填）</label>
+        <input type="text" id="catInput" placeholder="例如 Home &amp; Kitchen" autocomplete="off" maxlength="60">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%">生成体检单</button>
+      <div class="success" id="successBox" role="status">
+        <strong>✓ 体检单已生成</strong>
+        <p id="successText"></p>
+      </div>
+    </form>
+  </section>
+
+  <!-- S6 找货 -->
+  <section class="page" id="page-s6">
+    <h1>6 · 找货 <span class="st inside">站内说明</span></h1>
+    <p class="lead">选品定下来后去 1688 找同款货源。本站只给入口和核对清单，不代下单、不代付款；货源价以 1688 实时页面为准。</p>
+    <div class="card">
+      <h3>去 1688 搜同款</h3>
+      <p class="d">把选品页确认的中文品名填进去，点按钮在新窗口打开 1688 首页后粘贴搜索；也可以直接点下面的链接过去搜。</p>
+      <div class="row">
+        <input type="text" id="srcKeyword" placeholder="中文品名，如 保温杯 32oz" autocomplete="off" style="flex:2">
+        <button class="btn btn-ghost" id="copyKwBtn" type="button">复制品名</button>
+        <a class="btn btn-primary" href="https://www.1688.com" target="_blank" rel="noopener">打开 1688 ↗</a>
+      </div>
+      <div class="msg" id="copyMsg" role="status"></div>
+    </div>
+    <div class="card">
+      <h3>下单前核对</h3>
+      <ul class="plain-list">
+        <li><strong>规格对齐：</strong>尺寸、重量、材质和亚马逊在售款逐项对，不对不上不下单</li>
+        <li><strong>起订量与混批：</strong>先小批量测品，确认动销再补货</li>
+        <li><strong>拿样实测：</strong>参数以样品实测为准，供应商页面写的数不能直接进 Listing</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- S7 出图 -->
+  <section class="page" id="page-s7">
+    <h1>7 · 出图方案 <span class="st inside">站内工具</span></h1>
+    <p class="lead">按 1+6 出图：1 张主图 + 6 张副图，逐张先定内容再做图。参数只写实测数，没有实测的先空着。</p>
+    <div class="card">
+      <ul class="plain-list">
+        <li><strong>主图：</strong>白底、产品占画面主体、零文字</li>
+        <li><strong>副图 1 · 尺寸图：</strong>长宽高和重量标清楚，单位用英寸/盎司（美国站）</li>
+        <li><strong>副图 2 · 场景图：</strong>放进真实使用场景，对应评论里最高频的用途</li>
+        <li><strong>副图 3 · 细节图：</strong>材质、接口、做工近景，回应差评集中点</li>
+        <li><strong>副图 4 · 对比图：</strong>和普通款比关键一项，不写无证据的优劣结论</li>
+        <li><strong>副图 5 · 使用步骤：</strong>三步讲清怎么用，降低退货</li>
+        <li><strong>副图 6 · 包装清单：</strong>盒里有什么全拍出来，和实物一致</li>
+      </ul>
+    </div>
+    <p class="note">图片模型接口需要单独的 Key，接好后可在这页直接生成；现在先按清单找设计或摄影执行。</p>
+  </section>
+
+  <!-- S8 上架 -->
+  <section class="page" id="page-s8">
+    <h1>8 · 上架 <span class="st todo">需单独部署</span></h1>
+    <p class="lead">批量上架和产品信息管理用的是开源系统（UnoPim / Medusa 一类），要先部署到服务器才有接口可接。部署完成后入口放这页；现在先把上架资料备齐。</p>
+    <div class="card">
+      <h3>上架前备齐这五样</h3>
+      <ul class="plain-list">
+        <li><strong>标题：</strong>核心词前置，字符数按类目要求控制，不堆词</li>
+        <li><strong>五点：</strong>每点对应一个评论验证过的痛点，参数写实测数</li>
+        <li><strong>图片：</strong>按第 7 页 1+6 清单齐套后再传</li>
+        <li><strong>后台关键词：</strong>用第 3 页清单，不重复标题已有的词</li>
+        <li><strong>合规自查：</strong>品牌词有授权才用；不写销量、排名类承诺用语</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- S9 推广 -->
+  <section class="page" id="page-s9">
+    <h1>9 · 推广 <span class="st todo">需单独部署</span></h1>
+    <p class="lead">社媒发布（Postiz）和邮件（Listmonk）是开源系统，先部署再接入，入口届时放这页。方法部分现在就能照着做。</p>
+    <div class="grid2">
+      <div class="card"><h3>社媒</h3><p class="d" style="margin:0">内容从评论痛点里来：一个痛点一条内容，先讲使用场景再讲产品。每周固定节奏发，不追热点硬蹭。</p></div>
+      <div class="card"><h3>邮件</h3><p class="d" style="margin:0">只发给自有名单：新品通知、使用技巧、复购提醒三类。标题写清内容，不写夸大承诺。</p></div>
+    </div>
+  </section>
+
+  <!-- S10 客服发货 -->
+  <section class="page" id="page-s10">
+    <h1>10 · 客服与发货 <span class="st todo">需单独部署</span></h1>
+    <p class="lead">客服系统（Chatwoot）和发货系统（Openship）部署后接入。在那之前先用下面四类模板回复；退货、破损、发错、取消、投诉这五类只转人工，不用模板。</p>
+    <div class="grid2">
+      <div class="card"><h3>物流</h3><p class="d" style="margin:0">先报当前状态和预计到达时间，再给查询单号；延误先致歉并给出明确的下一步时间点。</p></div>
+      <div class="card"><h3>尺寸</h3><p class="d" style="margin:0">直接引用尺寸图数据回答，附一句测量方法，避免买家量错来回退换。</p></div>
+      <div class="card"><h3>使用</h3><p class="d" style="margin:0">按使用步骤图顺序回答，一次讲完关键一步，必要时补一张细节图。</p></div>
+      <div class="card"><h3>发货</h3><p class="d" style="margin:0">下单后先核对 SKU、数量、地址三项再打包；发出后当天同步单号。</p></div>
+    </div>
+    <p class="note">口径：本站不承诺销量与排名；评分是内部诊断口径，非亚马逊官方评分；数据以卖家精灵等第三方工具返回为准。方法参考 X 用户 @aronhouyu 2026 年 11 月 26 日的开源工具整理帖（<a href="https://x.com/aronhouyu/status/2125959600910602450" target="_blank" rel="noopener">原帖 ↗</a>），本站只做组装与解读，不转卖开源项目。</p>
+  </section>
+
+  <!-- PRICING -->
+  <section class="page" id="page-pricing">
+    <h1>对外报价 <span class="st inside">默认模板价 · 可改</span></h1>
+    <p class="lead">这是你拿这个站接客户时的默认价，四个数字集中在页面脚本顶部的 SITE_CONFIG 里，改一处全页同步。先讲清每档含什么、不含什么，客户自己对号入座。</p>
+    <div class="card" style="padding:6px 20px">
+      <div class="dim-row"><div class="dim-name">免费体检</div><div class="dim-desc">一个 ASIN 的五维分数 + 每维一句话结论，每人限 1 次，人工回复。不含改法和明细。</div><div class="dim-score">¥<span data-price="check">0</span></div></div>
+      <div class="dim-row"><div class="dim-name">完整报告</div><div class="dim-desc">竞品穿透 + 关键词清单 + 评论痛点 + 五维评分明细 + 改动优先级，六节齐全。</div><div class="dim-score">¥<span data-price="report">99</span><small> / 个</small></div></div>
+      <div class="dim-row"><div class="dim-name">Listing 全包</div><div class="dim-desc">完整报告全部内容，加标题 2 个版本、五点全套、A+ 描述文案、1+6 主图方案。</div><div class="dim-score">¥<span data-price="listing">199</span><small> / 个</small></div></div>
+      <div class="dim-row"><div class="dim-name">部署包</div><div class="dim-desc">工具部署脚本 + 教程 + 远程协助 1 次。使用数据服务需自备卖家精灵等 API Key，费用另付。</div><div class="dim-score">¥<span data-price="deploy">499</span><small> / 次</small></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>客服加购</h3><p class="d" style="margin:0">美国站可加购英文客服模板包，墨西哥站可加购西语客服模板包，价格线下沟通时定，本页不标死价。</p></div>
+      <div class="card"><h3>交付五步</h3><p class="d" style="margin:0">1 沟通需求 → 2 客户给 ASIN 和真实参数 → 3 跑数据出报告或草稿 → 4 过 QA（编造参数 / 侵权词 / 承诺用语）→ 5 交付文档确认。时效在沟通时按排单确认，本页不承诺固定天数。客户不必提供店铺账号密码。</p></div>
+    </div>
+    <p class="note">工具免费，不等于数据免费：开源工具不要钱，竞品与关键词数据来自付费数据服务，这部分成本已含在报告价格里（部署包除外，Key 自备）。本站不承诺销量与排名。</p>
+  </section>
+
+  <!-- SAMPLE -->
+  <section class="page" id="page-sample">
+    <h1>样例报告 <span class="st inside">演示数据</span></h1>
+    <p class="lead">演示样例，数据为脱敏演示，不对应真实在售商品。先看完整报告长什么样，再决定买哪档。评分是内部诊断口径，非亚马逊官方评分。</p>
+    <div class="needkey" style="display:block;background:var(--amber-soft)">演示标注：ASIN 示例 B0DEMO0001 · 亚马逊美国站 · 家居类目（演示）· 以下数字、评论摘录均为演示，不作真实结论。</div>
+    <div class="card"><h3>1 · 基本信息</h3><p class="d" style="margin:0">ASIN：B0DEMO0001（演示）｜站点：美国站｜类目：家居类目（演示）｜价格带、评分与评论数在真实报告里注明抓取日期后填写；本样例不填真实数字。</p></div>
+    <div class="card"><h3>2 · 竞品穿透（演示结构）</h3>
+      <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>竞品（演示）</th><th>标题结构</th><th>价格</th><th>评分</th><th>评论量</th></tr></thead><tbody>
+      <tr><td>竞品 A（演示）</td><td>核心词 + 规格 + 场景</td><td>演示</td><td>演示</td><td>演示</td></tr>
+      <tr><td>竞品 B（演示）</td><td>核心词 + 人群 + 卖点</td><td>演示</td><td>演示</td><td>演示</td></tr>
+      <tr><td>竞品 C（演示）</td><td>品牌词 + 核心词 + 规格</td><td>演示</td><td>演示</td><td>演示</td></tr>
+      </tbody></table></div>
+      <p class="d" style="margin:8px 0 0">真实报告用第 2 页 ASIN 查询的真实返回填这张表，拿不到的格子标“数据不足”。</p>
+    </div>
+    <div class="card"><h3>3 · 关键词清单（演示结构）</h3><div class="grid3">
+      <div><strong>核心词</strong><p class="d" style="margin:4px 0 0">演示：类目大词 3–5 个，来自 keyword_research 真实返回。</p></div>
+      <div><strong>长尾词</strong><p class="d" style="margin:4px 0 0">演示：带规格 / 场景 / 人群的词，进五点和后台词。</p></div>
+      <div><strong>缺口词</strong><p class="d" style="margin:4px 0 0">演示：traffic_keyword 反查到、竞品在用本品没用的词。</p></div>
+    </div></div>
+    <div class="card"><h3>4 · 评论痛点（演示摘录）</h3>
+      <p class="d"><strong style="color:var(--ink)">好评前 5 个购买理由（演示归类）：</strong>尺寸合适、材质扎实、好清洗、包装完整、客服回复快。每条在真实报告里附 1 条评论原文摘录（本样例摘录均为演示文字，不引用真实评论）。</p>
+      <p class="d" style="margin:0"><strong style="color:var(--ink)">差评前 5 个抱怨点（演示归类）：</strong>尺寸标注不清、盖子密封一般、颜色与图片有差、说明书太简、边角做工粗糙。真实报告用 MCP review 的真实返回归类，好评 starList [4,5]、差评 [1,2,3] 分开拉。</p>
+    </div>
+    <div class="card" style="padding:6px 20px"><h3 style="margin-top:14px">5 · 五维评分明细（演示分数）</h3>
+      <div class="dim-row"><div class="dim-name">标题</div><div class="dim-desc">演示扣分点：核心词靠后、规格缺失</div><div class="dim-score">14<small> / 20</small></div></div>
+      <div class="dim-row"><div class="dim-name">五点描述</div><div class="dim-desc">演示扣分点：两点无参数支撑</div><div class="dim-score">12<small> / 20</small></div></div>
+      <div class="dim-row"><div class="dim-name">关键词</div><div class="dim-desc">演示扣分点：缺口词未覆盖</div><div class="dim-score">11<small> / 20</small></div></div>
+      <div class="dim-row"><div class="dim-name">评论与痛点</div><div class="dim-desc">演示扣分点：差评集中点未回应</div><div class="dim-score">10<small> / 20</small></div></div>
+      <div class="dim-row"><div class="dim-name">视觉</div><div class="dim-desc">演示扣分点：无尺寸图、无步骤图</div><div class="dim-score">13<small> / 20</small></div></div>
+      <p class="d" style="margin:10px 0 14px">演示总分 60 / 100。真实报告里数据拿不到的维度标“待核实”，不估算补分。</p>
+    </div>
+    <div class="card"><h3>6 · 改动优先级（前 3 个必改项）</h3><ul class="plain-list">
+      <li><strong>先改标题：</strong>核心词前置，补上实测规格（演示顺序，真实报告按影响排序）</li>
+      <li><strong>再补尺寸图与步骤图：</strong>直接回应差评里最高频的两个抱怨点</li>
+      <li><strong>最后补缺口词：</strong>把反查到的缺口词补进五点和后台词，不重复标题已有词</li>
+    </ul>
+    <div class="row" style="margin-top:14px"><button class="btn btn-primary" type="button" data-goto="pricing">看报价</button><button class="btn btn-ghost" type="button" data-goto="s5">先做免费体检</button></div>
+    </div>
+    <p class="note">来源：方法参考 X 用户 @aronhouyu 2026 年 11 月 26 日的开源工具整理帖（<a href="https://x.com/aronhouyu/status/2125959600910602450" target="_blank" rel="noopener">原帖 ↗</a>）。工具免费，不等于数据免费。本站只做组装与解读，不转卖开源项目；数据以第三方工具返回为准。</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Listing 工具站 · 美国站 — Key 只存在你自己的浏览器里，数据以第三方工具返回为准。</span>
+    <span><a href="#" data-goto="connect">连接 Key</a> · <a href="#" data-goto="s1">选品</a> · <a href="#" data-goto="s5">体检</a> · <a href="#" data-goto="pricing">报价</a> · <a href="#" data-goto="sample">样例报告</a></span>
+  </div>
+</footer>
+
+<script>
+/* ---------- Site config: prices in one place ---------- */
+var SITE_CONFIG = { prices: { check: 0, report: 99, listing: 199, deploy: 499 } };
+document.querySelectorAll("[data-price]").forEach(function(el){
+  var k = el.getAttribute("data-price");
+  if (SITE_CONFIG.prices[k] !== undefined) el.textContent = SITE_CONFIG.prices[k];
+});
+/* ---------- Page switching: 10 steps + pricing + sample ---------- */
+var PAGES = ["home","connect","s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","pricing","sample"];
+function showPage(id){
+  if (PAGES.indexOf(id) === -1) id = "home";
+  PAGES.forEach(function(p){
+    var el = document.getElementById("page-" + p);
+    if (el) el.classList.toggle("active", p === id);
+  });
+  document.querySelectorAll("#stepNav button").forEach(function(b){
+    b.classList.toggle("active", b.getAttribute("data-page") === id);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  try { history.replaceState(null, "", "#" + id); } catch(e){}
+}
+document.querySelectorAll("[data-goto]").forEach(function(el){
+  el.addEventListener("click", function(ev){ ev.preventDefault(); showPage(el.getAttribute("data-goto")); });
+});
+document.querySelectorAll("#stepNav button").forEach(function(b){
+  b.addEventListener("click", function(){ showPage(b.getAttribute("data-page")); });
+});
+(function initPage(){
+  var h = (location.hash || "").replace("#", "");
+  if (PAGES.indexOf(h) !== -1) showPage(h);
+})();
+
+/* ---------- SellerSprite key (user's own browser only) ---------- */
+var SS_BASE = "https://api.sellersprite.com";
+var LS_KEY = "sellersprite_secret_key";
+var LS_MARKET = "sellersprite_marketplace";
+var pill = document.getElementById("statusPill");
+var statusText = document.getElementById("statusText");
+var keyInput = document.getElementById("keyInput");
+var keyMarket = document.getElementById("keyMarket");
+var keyMsg = document.getElementById("keyMsg");
+
+function getKey(){ try { return localStorage.getItem(LS_KEY) || ""; } catch(e){ return ""; } }
+function maskKey(k){ return k.length > 8 ? "••••••••" + k.slice(-4) : "••••"; }
+function setStatus(mode, text){
+  pill.classList.remove("on","bad");
+  if (mode === "on") pill.classList.add("on");
+  if (mode === "bad") pill.classList.add("bad");
+  statusText.textContent = text;
+  var has = !!getKey();
+  document.querySelectorAll("[data-needkey]").forEach(function(el){ el.style.display = has ? "none" : "block"; });
+}
+function showMsg(box, kind, title, body){
+  box.className = "msg show " + kind;
+  box.innerHTML = "";
+  var s = document.createElement("strong"); s.textContent = title;
+  var p = document.createElement("p"); p.textContent = body;
+  box.appendChild(s); box.appendChild(p);
+}
+function ssFetch(path, options){
+  var key = getKey();
+  if (!key) return Promise.reject(new Error("NO_KEY"));
+  options = options || {};
+  options.headers = { "secret-key": key, "Content-Type": "application/json" };
+  return fetch(SS_BASE + path, options);
+}
+function pretty(data){
+  try { return JSON.stringify(data, null, 2).slice(0, 12000); } catch(e){ return String(data).slice(0, 12000); }
+}
+function renderResult(boxId, metaText, bodyText){
+  var box = document.getElementById(boxId);
+  box.classList.add("show");
+  box.querySelector(".meta").textContent = metaText;
+  box.querySelector("pre").textContent = bodyText;
+}
+function handleQueryError(boxId, err, httpStatus){
+  var now = new Date().toLocaleString("zh-CN");
+  if (err && err.message === "NO_KEY") {
+    renderResult(boxId, "未查询 · " + now, "还没有连接卖家精灵 Key。先到「连接 Key」页粘贴你自己的密钥，保存并测试通过后再查。");
+    return;
+  }
+  if (httpStatus === 401 || httpStatus === 403) {
+    renderResult(boxId, "未授权 · " + now, "接口返回未授权（HTTP " + httpStatus + "）。多半是粘了密钥名称而不是密钥字符串：回「连接 Key」页，去卖家精灵「数据开放平台 → 我的密钥」复制那串长字符串重粘。");
+    return;
+  }
+  renderResult(boxId, "没有拿到返回 · " + now, "浏览器这次没拿到接口返回，可能是卖家精灵接口未开放浏览器跨域直连，或网络中断。本站没有生成任何替代数据；请稍后重试，或以卖家精灵后台数据为准。原始错误：" + (err ? err.message : "HTTP " + httpStatus));
+}
+function runQuery(boxId, btn, path, options){
+  if (!getKey()) { handleQueryError(boxId, new Error("NO_KEY")); showPage("connect"); return; }
+  var old = btn.textContent;
+  btn.disabled = true; btn.textContent = "查询中…";
+  var status = 0;
+  ssFetch(path, options).then(function(res){
+    status = res.status;
+    return res.text();
+  }).then(function(text){
+    var now = new Date().toLocaleString("zh-CN");
+    if (status === 401 || status === 403) { handleQueryError(boxId, null, status); return; }
+    var data = null;
+    try { data = JSON.parse(text); } catch(e){}
+    if (status >= 400) {
+      renderResult(boxId, "接口返回错误 · " + now, "卖家精灵接口返回 HTTP " + status + "，这次没有拿到数据。本站没有生成任何替代数据；请核对输入后重试，或确认你的套餐包含这个接口。原始返回：\n" + (data ? pretty(data) : text.slice(0, 2000)));
+      return;
+    }
+    if (data && data.code && data.code !== "OK") {
+      var codeHints = { "ERROR_URL_NOT_FOUND": "这个 REST 路径不存在（ERROR_URL_NOT_FOUND）。关键词、评论已改走 MCP，不走这条路；如选品/竞品出现此码，说明该端点路径已变，以卖家精灵后台为准。", "ERROR_SECRET_KEY": "Key 无效（ERROR_SECRET_KEY），请检查粘的是密钥字符串还是密钥名称。", "ERROR_SECRET_KEY_INVALID": "Key 无效（ERROR_SECRET_KEY_INVALID），请回连接页重粘长字符串。", "ERROR_SECRET_KEY_OVERDUE": "Key 已过期（ERROR_SECRET_KEY_OVERDUE），请在卖家精灵后台续期或换新 Key。", "ERROR_VISIT_MAX": "本月次数已用完（ERROR_VISIT_MAX），等额度恢复或升级套餐后再查。", "ERROR_PARAM": "参数不对（ERROR_PARAM），请核对站点、ASIN、节点等输入后重试。", "ERROR_SERVER_INTERNAL": "卖家精灵服务端错误（ERROR_SERVER_INTERNAL），稍后重试。" };
+      renderResult(boxId, "接口返回 " + data.code + " · " + now, (codeHints[data.code] || "接口返回错误码 " + data.code + "，本次没有拿到数据。本站没有生成任何替代数据；该接口可能需单独订阅，以卖家精灵后台为准。") + "\n原始返回：\n" + pretty(data));
+      return;
+    }
+    if (data && (data.data === null || data.data === undefined || (Array.isArray(data.data) && data.data.length === 0))) {
+      renderResult(boxId, "接口已返回，但没有数据 · " + now, "卖家精灵这次返回为空，按规则标「数据不足、结论不可信」，不补数。原始返回：\n" + pretty(data));
+      return;
+    }
+    renderResult(boxId, "数据来自卖家精灵接口 · " + now + " · 本次成功调用扣 1 次", data ? pretty(data) : text.slice(0, 12000));
+  }).catch(function(err){
+    handleQueryError(boxId, err, status);
+  }).finally(function(){
+    btn.disabled = false; btn.textContent = old;
+  });
+}
+
+/* ---------- MCP route for keyword / review (same key, per-call billing) ---------- */
+var MCP_URL = "https://mcp.sellersprite.com/v2/mcp";
+function parseMcpText(text){
+  if (!text) return null;
+  var t = text.trim();
+  if (t.charAt(0) === "{") { try { return JSON.parse(t); } catch(e){ return null; } }
+  var found = null;
+  t.split(/\r?\n/).forEach(function(line){
+    if (line.indexOf("data:") === 0) {
+      var payload = line.slice(5).trim();
+      if (payload && payload !== "[DONE]") { try { found = JSON.parse(payload); } catch(e){} }
+    }
+  });
+  return found;
+}
+function extractMcpDisplay(obj){
+  if (!obj) return "";
+  if (obj.error) return "MCP 返回错误：\n" + pretty(obj.error);
+  var result = obj.result;
+  if (!result) return pretty(obj);
+  if (result.isError) {
+    var et = "";
+    if (result.content) result.content.forEach(function(c){ if (c.text) et += c.text + "\n"; });
+    return "工具调用返回错误：\n" + (et || pretty(result));
+  }
+  if (result.content && result.content.length) {
+    var out = "";
+    result.content.forEach(function(c){
+      if (c.type === "text" && c.text) {
+        try { out += pretty(JSON.parse(c.text)) + "\n"; } catch(e){ out += c.text + "\n"; }
+      } else { out += pretty(c) + "\n"; }
+    });
+    return out.trim();
+  }
+  if (result.structuredContent) return pretty(result.structuredContent);
+  return pretty(result);
+}
+function mcpPost(payload, sessionId){
+  var key = getKey();
+  var headers = { "secret-key": key, "Content-Type": "application/json", "Accept": "application/json, text/event-stream" };
+  if (sessionId) headers["Mcp-Session-Id"] = sessionId;
+  return fetch(MCP_URL, { method: "POST", headers: headers, body: JSON.stringify(payload) }).then(function(res){
+    var sid = null;
+    try { sid = res.headers.get("mcp-session-id") || res.headers.get("Mcp-Session-Id"); } catch(e){}
+    return res.text().then(function(text){ return { status: res.status, sessionId: sid, text: text, json: parseMcpText(text) }; });
+  });
+}
+function mcpCall(toolName, args){
+  var initPayload = { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05", capabilities: {}, clientInfo: { name: "listing-tool-site", version: "1.0.0" } } };
+  var sessionId = null;
+  return mcpPost(initPayload, null).then(function(initRes){
+    if (initRes.status === 401 || initRes.status === 403) { var e = new Error("MCP_UNAUTHORIZED"); e.httpStatus = initRes.status; throw e; }
+    sessionId = initRes.sessionId;
+    return mcpPost({ jsonrpc: "2.0", method: "notifications/initialized" }, sessionId).catch(function(){ return null; });
+  }).then(function(){
+    return mcpPost({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: toolName, arguments: args } }, sessionId);
+  });
+}
+function runMcpQuery(boxId, btn, toolName, args){
+  var now0 = new Date().toLocaleString("zh-CN");
+  if (!getKey()) { renderResult(boxId, "未查询 · " + now0, "还没有连接卖家精灵 Key。先到「连接 Key」页粘贴你自己的密钥，保存并测试通过后再查。"); showPage("connect"); return; }
+  var old = btn.textContent;
+  btn.disabled = true; btn.textContent = "查询中…";
+  mcpCall(toolName, args).then(function(res){
+    var now = new Date().toLocaleString("zh-CN");
+    if (res.status === 401 || res.status === 403) {
+      renderResult(boxId, "未授权 · " + now, "MCP 接口返回未授权（HTTP " + res.status + "）。多半是粘了密钥名称而不是密钥字符串：回「连接 Key」页复制那串长字符串重粘。工具：" + toolName + "，参数：" + JSON.stringify(args));
+      return;
+    }
+    if (!res.json) {
+      renderResult(boxId, "没有拿到可解析返回 · " + now, "MCP 有响应但格式无法解析，本站没有生成任何替代数据。原始返回（截断）：\n" + (res.text || "").slice(0, 2000) + "\n\n工具：" + toolName + "，参数：" + JSON.stringify(args));
+      return;
+    }
+    if (res.json.error) {
+      renderResult(boxId, "MCP 返回错误 · " + now, extractMcpDisplay(res.json) + "\n\n工具：" + toolName + "，参数：" + JSON.stringify(args) + "。如提示端点/工具未覆盖，以卖家精灵后台为准。");
+      return;
+    }
+    var display = extractMcpDisplay(res.json);
+    if (!display || display === "{}" || display === "[]" || display === "null") {
+      renderResult(boxId, "接口已返回，但没有数据 · " + now, "MCP 这次返回为空，按规则标「数据不足、结论不可信」，不补数。原始返回：\n" + pretty(res.json));
+      return;
+    }
+    renderResult(boxId, "数据来自卖家精灵 MCP · 工具 " + toolName + " · " + now, display);
+  }).catch(function(err){
+    var now = new Date().toLocaleString("zh-CN");
+    if (err && err.message === "MCP_UNAUTHORIZED") {
+      renderResult(boxId, "未授权 · " + now, "MCP 接口返回未授权。多半是粘了密钥名称而不是密钥字符串，请回「连接 Key」页重粘长字符串。工具：" + toolName + "，参数：" + JSON.stringify(args));
+      return;
+    }
+    renderResult(boxId, "浏览器直连被拦 · " + now, "浏览器这次没拿到 MCP 返回，可能是 mcp.sellersprite.com 未开放浏览器跨域直连，或网络中断。本站没有生成任何替代数据，也不会假装已接通。\n\n你可以在已接卖家精灵 MCP 的客户端（如 Claude Code）里跑同一查询：\n工具名：" + toolName + "\n参数：" + JSON.stringify(args, null, 2) + "\n端点：POST " + MCP_URL + "（请求头 secret-key 用你自己的 Key，先 initialize 再 tools/call）\n\n原始错误：" + (err ? err.message : "未知"));
+  }).finally(function(){ btn.disabled = false; btn.textContent = old; });
+}
+
+(function initKey(){
+  var k = getKey();
+  var m = ""; try { m = localStorage.getItem(LS_MARKET) || ""; } catch(e){}
+  if (m) { keyMarket.value = m; }
+  if (k) {
+    keyInput.value = k;
+    setStatus("", "卖家精灵已保存 " + maskKey(k) + "（待测试）");
+  } else {
+    setStatus("", "卖家精灵未连接");
+  }
+})();
+
+document.getElementById("toggleKeyBtn").addEventListener("click", function(){
+  keyInput.type = keyInput.type === "password" ? "text" : "password";
+});
+document.getElementById("clearKeyBtn").addEventListener("click", function(){
+  try { localStorage.removeItem(LS_KEY); localStorage.removeItem(LS_MARKET); } catch(e){}
+  keyInput.value = "";
+  setStatus("", "卖家精灵未连接");
+  showMsg(keyMsg, "warn", "已断开", "这台浏览器里保存的 Key 已清除。需要查询时重新粘贴即可。");
+});
+document.getElementById("saveKeyBtn").addEventListener("click", function(){
+  var v = keyInput.value.trim();
+  if (!v) { showMsg(keyMsg, "err", "还没填 Key", "先粘贴卖家精灵的密钥字符串再保存。注意不要填密钥名称。"); return; }
+  if (v.length < 16) { showMsg(keyMsg, "warn", "这串看起来太短", "密钥一般是一串较长的字符串；密钥名称（几个字的标签）填进来会报未授权。确认你复制的是密钥字符串本身，再点一次保存测试。"); }
+  try { localStorage.setItem(LS_KEY, v); localStorage.setItem(LS_MARKET, keyMarket.value); } catch(e){}
+  setStatus("", "卖家精灵已保存 " + maskKey(v) + "（测试中…）");
+  var btn = this; btn.disabled = true; btn.textContent = "测试中…";
+  var status = 0;
+  ssFetch("/v1/product/node?marketplace=" + encodeURIComponent(keyMarket.value), { method: "GET" }).then(function(res){
+    status = res.status; return res.text();
+  }).then(function(text){
+    if (status === 401 || status === 403) {
+      setStatus("bad", "卖家精灵未授权");
+      showMsg(keyMsg, "err", "未授权：Key 没通过", "接口返回 HTTP " + status + "。最常见原因就是粘了密钥名称。请去卖家精灵「数据开放平台 → 我的密钥」，复制那串长字符串重粘。Key 已保存在本机，改对后直接再点测试。");
+      return;
+    }
+    var data = null; try { data = JSON.parse(text); } catch(e){}
+    if (data) {
+      setStatus("on", "卖家精灵已连接");
+      showMsg(keyMsg, "ok", "连接成功", "类目接口已返回数据，Key 可用。本次测试成功调用扣 1 次。现在去「1 选品」或「2 竞品」页查询。");
+    } else {
+      setStatus("on", "卖家精灵已保存");
+      showMsg(keyMsg, "warn", "已保存，返回格式待确认", "接口有返回但不是预期的数据格式。Key 已保存在本机；可到「2 竞品」页再试一次类目查询看原始返回。");
+    }
+  }).catch(function(err){
+    setStatus("", "卖家精灵已保存（直连未确认）");
+    showMsg(keyMsg, "warn", "Key 已保存，但浏览器直连没拿到返回", "可能是卖家精灵接口未开放浏览器跨域直连，或当前网络拦截。本站不会假装已连通：Key 只保存在这台浏览器里，你可以换网络重试测试，或以卖家精灵后台为准。");
+  }).finally(function(){ btn.disabled = false; btn.textContent = "保存并测试连接"; });
+});
+
+document.getElementById("nodeBtn").addEventListener("click", function(){
+  var mk = document.getElementById("nodeMarket").value;
+  var kw = document.getElementById("nodeKeyword").value.trim();
+  var path = "/v1/product/node?marketplace=" + encodeURIComponent(mk) + (kw ? "&keyword=" + encodeURIComponent(kw) : "");
+  runQuery("nodeResult", this, path, { method: "GET" });
+});
+document.getElementById("mrBtn").addEventListener("click", function(){
+  var body = { marketplace: document.getElementById("mrMarket").value, topNum: parseInt(document.getElementById("mrTop").value, 10) || 10 };
+  var node = document.getElementById("mrNode").value.trim();
+  if (node) body.nodeIdPath = node;
+  runQuery("mrResult", this, "/v1/market/research", { method: "POST", body: JSON.stringify(body) });
+});
+document.getElementById("asinBtn").addEventListener("click", function(){
+  var mk = document.getElementById("asinMarket").value;
+  var asin = document.getElementById("asinInput").value.trim().toUpperCase();
+  if (!/^[A-Z0-9]{10}$/.test(asin)) {
+    renderResult("asinResult", "未查询", "ASIN 格式不对：应为 10 位字母数字。先核对 ASIN 再查，本次没有调用接口、不扣次数。");
+    return;
+  }
+  runQuery("asinResult", this, "/v1/asin/" + encodeURIComponent(mk) + "/" + encodeURIComponent(asin), { method: "GET" });
+});
+document.getElementById("visitsBtn").addEventListener("click", function(){
+  runQuery("visitsResult", this, "/v1/visits", { method: "GET" });
+});
+document.getElementById("kwBtn").addEventListener("click", function(){
+  var kw = document.getElementById("kwInput").value.trim();
+  if (kw.length < 2) {
+    renderResult("kwResult", "未查询", "种子词至少填 2 个字。本次没有调用接口、不扣次数。");
+    return;
+  }
+  var args = { marketplace: document.getElementById("kwMarket").value, keyword: kw };
+  var month = document.getElementById("kwMonth").value.trim();
+  if (month) {
+    if (!/^\d{6}$/.test(month)) { renderResult("kwResult", "未查询", "月份格式不对：应为 YYYYMM 六位数字，如 202610。不填则查最近月份。本次没有调用接口、不扣次数。"); return; }
+    args.month = month;
+  }
+  runMcpQuery("kwResult", this, "keyword_research", args);
+});
+document.getElementById("tkBtn").addEventListener("click", function(){
+  var asin = document.getElementById("tkAsin").value.trim().toUpperCase();
+  if (!/^[A-Z0-9]{10}$/.test(asin)) {
+    renderResult("tkResult", "未查询", "ASIN 格式不对：应为 10 位字母数字。先核对 ASIN 再查，本次没有调用接口、不扣次数。");
+    return;
+  }
+  var args = { marketplace: document.getElementById("tkMarket").value, asin: asin, page: 1, size: parseInt(document.getElementById("tkSize").value, 10) || 20 };
+  runMcpQuery("tkResult", this, "traffic_keyword", args);
+});
+document.getElementById("rvBtn").addEventListener("click", function(){
+  var asin = document.getElementById("rvAsin").value.trim().toUpperCase();
+  if (!/^[A-Z0-9]{10}$/.test(asin)) {
+    renderResult("rvResult", "未查询", "ASIN 格式不对：应为 10 位字母数字。先核对 ASIN 再查，本次没有调用接口、不扣次数。");
+    return;
+  }
+  var star = document.getElementById("rvStar").value;
+  var args = { marketplace: document.getElementById("rvMarket").value, asin: asin, page: 1, size: parseInt(document.getElementById("rvSize").value, 10) || 20 };
+  if (star === "good") args.starList = [4, 5];
+  if (star === "bad") args.starList = [1, 2, 3];
+  runMcpQuery("rvResult", this, "review", args);
+});
+
+/* ---------- Sourcing keyword copy ---------- */
+document.getElementById("copyKwBtn").addEventListener("click", function(){
+  var v = document.getElementById("srcKeyword").value.trim();
+  var box = document.getElementById("copyMsg");
+  if (!v) { showMsg(box, "err", "还没填品名", "先填中文品名再复制。"); return; }
+  function done(){ showMsg(box, "ok", "已复制", "品名已复制，去 1688 粘贴搜索即可。价格和规格以 1688 实时页面为准。"); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(v).then(done).catch(function(){ showMsg(box, "warn", "复制失败", "浏览器没放行复制，请手动选中品名复制。"); });
+  } else { showMsg(box, "warn", "复制失败", "浏览器没放行复制，请手动选中品名复制。"); }
+});
+
+/* ---------- Check form ---------- */
+var form = document.getElementById("checkForm");
+var qInput = document.getElementById("qInput");
+var qLabel = document.getElementById("qLabel");
+var qErr = document.getElementById("qErr");
+var successBox = document.getElementById("successBox");
+var successText = document.getElementById("successText");
+function currentType(){
+  var r = form.querySelector('input[name="qtype"]:checked');
+  return r ? r.value : "asin";
+}
+form.querySelectorAll('input[name="qtype"]').forEach(function(r){
+  r.addEventListener("change", function(){
+    if (currentType() === "asin") {
+      qLabel.innerHTML = 'ASIN（10 位字母数字）<span class="req">*</span>';
+      qInput.placeholder = "例如 B0CXXXXXXX";
+    } else {
+      qLabel.innerHTML = '关键词（2–80 字）<span class="req">*</span>';
+      qInput.placeholder = "例如 insulated water bottle 32oz";
+    }
+    qErr.classList.remove("show");
+  });
+});
+form.addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var ok = true;
+  var v = qInput.value.trim();
+  qErr.classList.remove("show");
+  successBox.classList.remove("show");
+  if (currentType() === "asin") {
+    if (!v) { qErr.textContent = "请填写 ASIN，或切换到“输入关键词”。ASIN 与关键词二选一必填。"; qErr.classList.add("show"); ok = false; }
+    else if (!/^[A-Za-z0-9]{10}$/.test(v)) { qErr.textContent = "ASIN 格式不对：应为 10 位字母数字，你填的是 " + v.length + " 位。请核对后重试。"; qErr.classList.add("show"); ok = false; }
+  } else {
+    if (!v) { qErr.textContent = "请填写关键词，或切换到“输入 ASIN”。二选一必填。"; qErr.classList.add("show"); ok = false; }
+    else if (v.length < 2 || v.length > 80) { qErr.textContent = "关键词长度需在 2–80 字之间。"; qErr.classList.add("show"); ok = false; }
+  }
+  if (!ok) return;
+  var marketEl = form.querySelector('input[name="market"]:checked');
+  var marketName = marketEl && marketEl.value === "MX" ? "墨西哥站" : "美国站";
+  var cat = document.getElementById("catInput").value.trim();
+  successText.textContent = "对象：" + marketName + " · " + (currentType() === "asin" ? "ASIN " + v.toUpperCase() : "关键词 “" + v + "”") + (cat ? " · 类目 " + cat : "") + "。按五维逐项核对：标题 / 五点 / 关键词 / 评论与痛点 / 视觉，每维 20 分；先用选品、竞品页拿数据，拿不到的维度标“待核实”，改动从分最低的维度开始。";
+  successBox.classList.add("show");
+  successBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+</script>
+</body>
+</html>
